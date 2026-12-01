@@ -1,3 +1,5 @@
+﻿
+
 const ALARM_NAME = "check-updates";
 const CHECK_INTERVAL_MINUTES = 60;
 const UNINSTALL_URL = "https://goodbye-mocha.vercel.app";

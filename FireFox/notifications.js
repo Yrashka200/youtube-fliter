@@ -1,4 +1,4 @@
-const SEEN_KEY = "seenNotifications";
+﻿const SEEN_KEY = "seenNotifications";
 
 async function loadNotifications() {
   
@@ -24,32 +24,21 @@ async function loadNotifications() {
   }
 }
 
-function appendNotificationMessage(container, text, link, linkText) {
-  const message = String(text);
-  const label = String(linkText || link || "");
-  let url;
-  try {
-    url = new URL(link);
-  } catch (error) {
-    container.textContent = message;
-    return;
-  }
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-  const matchIndex = url.protocol === "https:" || url.protocol === "http:"
-    ? message.indexOf(label)
-    : -1;
-  if (!label || matchIndex < 0) {
-    container.textContent = message;
-    return;
-  }
-
-  container.append(document.createTextNode(message.slice(0, matchIndex)));
-  const anchor = document.createElement("a");
-  anchor.href = url.href;
-  anchor.target = "_blank";
-  anchor.rel = "noopener";
-  anchor.textContent = label;
-  container.append(anchor, document.createTextNode(message.slice(matchIndex + label.length)));
+function linkify(text, link, linkText) {
+  const safe = escapeHtml(text);
+  if (!link) return safe;
+  const target = escapeHtml(linkText || link);
+  const url = escapeHtml(link);
+  const needle = escapeHtml(linkText || link);
+  return safe.replace(needle, `<a href="${url}" target="_blank" rel="noopener">${target}</a>`);
 }
 
 async function getSeen() {
@@ -82,33 +71,24 @@ async function renderNotifications() {
   }
 
   if (items.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "notif-empty";
-    empty.textContent = "No messages.";
-    panel.replaceChildren(empty);
+    panel.innerHTML = `<div class="notif-empty">No messages.</div>`;
     return;
   }
 
-  const notificationNodes = items.map((notification) => {
-    const item = document.createElement("div");
-    item.className = "notif-item";
-
-    const title = document.createElement("div");
-    title.className = "n-title";
-    title.appendChild(document.createTextNode(notification.title || "Message"));
-    if (notification.date) {
-      const date = document.createElement("span");
-      date.className = "n-date";
-      date.textContent = notification.date;
-      title.appendChild(date);
-    }
-
-    const message = document.createElement("div");
-    appendNotificationMessage(message, notification.message || "", notification.link, notification.linkText);
-    item.append(title, message);
-    return item;
-  });
-  panel.replaceChildren(...notificationNodes);
+  panel.innerHTML = items
+    .map(n => {
+      const body = linkify(n.message || "", n.link, n.linkText);
+      return `
+        <div class="notif-item">
+          <div class="n-title">
+            ${escapeHtml(n.title || "Message")}
+            ${n.date ? `<span class="n-date">${escapeHtml(n.date)}</span>` : ""}
+          </div>
+          <div>${body}</div>
+        </div>
+      `;
+    })
+    .join("");
 }
 
 document.getElementById("bellBtn").addEventListener("click", async () => {
@@ -133,3 +113,4 @@ browser.storage.onChanged.addListener((changes, area) => {
 });
 
 renderNotifications();
+
