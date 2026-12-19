@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Feed Filter",
-  "version": "1.5.1",
+  "version": "1.5.3",
   "description": "Filter YouTube recommendations by topic, language, customize video size and block ads",
   "permissions": [
     "storage",
@@ -9,8 +9,7 @@
     "activeTab",
     "alarms",
     "notifications",
-    "declarativeNetRequest",
-    "scripting"
+    "declarativeNetRequest"
   ],
   "host_permissions": [
     "*://*.youtube.com/*",
@@ -21,8 +20,7 @@
     "https://api.github.com/*",
     "https://github.com/*",
     "https://raw.githubusercontent.com/*",
-    "https://codeload.github.com/*",
-    "https://api.giphy.com/*"
+    "https://codeload.github.com/*"
   ],
   "declarative_net_request": {
     "rule_resources": [
@@ -45,12 +43,10 @@
         "*://*.youtube.com/*"
       ],
       "js": [
-        "content.js",
-        "gif-picker.js"
+        "content.js"
       ],
       "css": [
-        "styles.css",
-        "animations.css"
+        "styles.css"
       ],
       "run_at": "document_idle",
       "all_frames": true

@@ -819,161 +819,10 @@
       opacity: 0.5;
       pointer-events: none;
     }
-
-    .donate-hero {
-      text-align: center;
-      padding: 24px 16px 16px;
+    body.filter-off .tabs .tab[data-tab="statistic"],
+    body.filter-off .content [data-panel="statistic"] {
+      pointer-events: auto;
     }
-
-    .donate-hero .dh-icon {
-      font-size: 56px;
-      line-height: 1;
-      margin-bottom: 12px;
-      display: block;
-      animation: bounce 2s infinite;
-    }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .donate-hero .dh-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 6px;
-    }
-
-    .donate-hero .dh-sub {
-      font-size: 12px;
-      color: #888;
-      line-height: 1.5;
-    }
-
-    .donate-fake-btn {
-      width: 100%;
-      padding: 14px 16px;
-      background: linear-gradient(135deg, #ff0000, #cc0000);
-      border: none;
-      border-radius: 10px;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: transform .15s, box-shadow .15s;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    .donate-fake-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(255, 0, 0, 0.3);
-    }
-    .donate-fake-btn:active { transform: translateY(0); }
-
-    .donate-fake-btn.gold { background: linear-gradient(135deg, #f9a825, #e65100); }
-    .donate-fake-btn.gold:hover { box-shadow: 0 6px 16px rgba(249, 168, 37, 0.35); }
-
-    .donate-fake-btn.diamond { background: linear-gradient(135deg, #42a5f5, #1565c0); }
-    .donate-fake-btn.diamond:hover { box-shadow: 0 6px 16px rgba(66, 165, 245, 0.35); }
-
-    .donate-note {
-      background: #1a1a1a;
-      border: 1px dashed #333;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 11px;
-      color: #777;
-      line-height: 1.5;
-      text-align: center;
-      margin-top: 12px;
-    }
-
-    .joke-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 20px;
-      animation: fadeIn .2s ease;
-    }
-    .joke-overlay.open { display: flex; }
-
-    .joke-modal {
-      background: #1e1e1e;
-      border: 1px solid #333;
-      border-radius: 14px;
-      padding: 24px 20px 20px;
-      max-width: 300px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-      animation: popIn .25s ease;
-    }
-
-    @keyframes popIn {
-      from { transform: scale(0.9); opacity: 0; }
-      to   { transform: scale(1); opacity: 1; }
-    }
-
-    .joke-modal .jm-icon {
-      font-size: 48px;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .joke-modal .jm-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .joke-modal .jm-text {
-      font-size: 12px;
-      line-height: 1.6;
-      color: #bbb;
-      margin-bottom: 16px;
-    }
-
-    .joke-modal .jm-text b { color: #fff; }
-
-    .joke-modal .jm-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .joke-modal .jm-btn {
-      padding: 11px 16px;
-      border: none;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: transform .15s, background .15s;
-    }
-    .joke-modal .jm-btn:active { transform: scale(0.97); }
-
-    .joke-modal .jm-btn.star {
-      background: linear-gradient(135deg, #f9a825, #e65100);
-      color: #fff;
-    }
-    .joke-modal .jm-btn.star:hover { filter: brightness(1.1); }
-
-    .joke-modal .jm-btn.close {
-      background: #2a2a2a;
-      color: #ccc;
-    }
-    .joke-modal .jm-btn.close:hover { background: #3a3a3a; }
 
     .modal-overlay {
       position: fixed;
@@ -1362,13 +1211,364 @@
       border-color: #ff0000;
       color: #fff;
     }
+    .watch-summary {
+      padding: 14px;
+      border: 1px solid #392b2b;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #2b1d1d, #202020 75%);
+    }
+    .watch-summary-label { color: #aaa; font-size: 11px; }
+    .watch-summary-value {
+      margin-top: 5px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .watch-summary-sub { margin-top: 3px; color: #999; font-size: 11px; }
+    .watch-day {
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid #2d2d2d;
+      border-radius: 10px;
+      background: #1e1e1e;
+    }
+    .watch-day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: linear-gradient(90deg, #282828, #222);
+      border-bottom: 1px solid #303030;
+    }
+    .watch-day-date { color: #eee; font-weight: 700; }
+    .watch-day-total {
+      color: #ff7777;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .watch-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .watch-table th {
+      padding: 7px 10px;
+      color: #888;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: left;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+    .watch-table th:last-child,
+    .watch-table td:last-child { width: 76px; text-align: right; }
+    .watch-table td {
+      padding: 8px 10px;
+      border-top: 1px solid #292929;
+      color: #ccc;
+      font-size: 11px;
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    .watch-table tr:first-child td { border-top: 0; }
+    .watch-title {
+      display: block;
+      overflow: hidden;
+      color: #ddd;
+      text-decoration: none;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .watch-title:hover { color: #ff8585; }
+    .watch-empty {
+      padding: 20px 14px;
+      border: 1px dashed #383838;
+      border-radius: 10px;
+      color: #999;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .watch-clear {
+      width: 100%;
+      margin-top: 2px;
+      padding: 8px;
+      border: 1px solid #393030;
+      border-radius: 7px;
+      background: #241d1d;
+      color: #d99;
+      font: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .watch-clear:hover { background: #302020; color: #fff; }
+    .custom-css-label {
+      display: block;
+      margin: 0 0 8px;
+      color: #ddd;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .custom-css-input {
+      display: block;
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      padding: 10px;
+      border: 1px solid #383a44;
+      border-radius: 8px;
+      outline: none;
+      background: #131419;
+      color: #e6e7eb;
+      font: 11px/1.5 Consolas, "Courier New", monospace;
+      tab-size: 2;
+    }
+    .custom-css-input:focus { border-color: #f04452; }
+    .custom-css-hint { margin-top: 7px; }
+    .custom-css-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .custom-css-status { color: #858792; font-size: 10px; }
+    .custom-css-status.error { color: #ff9999; }
+    .custom-css-buttons { display: flex; gap: 6px; }
+    .custom-css-buttons .btn { flex: 0 0 auto; }
+
+    .mode-switch {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #15161b;
+      border-bottom: 1px solid #292a32;
+    }
+    .mode-button {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid #34353e;
+      border-radius: 8px;
+      background: #22232a;
+      color: #aaa;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-button.active {
+      border-color: #583039;
+      background: #302126;
+      color: #fff;
+    }
+    [hidden] { display: none !important; }
+    .developer-panel {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px;
+    }
+    .developer-panel .custom-css-input { min-height: 280px; }
+    .developer-panel .custom-css-hint { margin-bottom: 10px; }
+    .developer-description {
+      margin: 0 0 10px;
+      color: #a4a5af;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .developer-status {
+      min-height: 16px;
+      margin-top: 8px;
+      color: #858792;
+      font-size: 10px;
+    }
+    .developer-status.error { color: #ff9999; }
+
+    body {
+      isolation: isolate;
+      background-color: #081426;
+      background-image:
+        radial-gradient(circle at 78% 13%, #f6e8bc 0 7px, rgba(246, 232, 188, .16) 8px 13px, transparent 14px),
+        radial-gradient(circle at 15% 11%, rgba(255, 255, 255, .9) 0 1px, transparent 2px),
+        radial-gradient(circle at 34% 22%, rgba(255, 255, 255, .7) 0 1px, transparent 2px),
+        radial-gradient(circle at 58% 8%, rgba(255, 255, 255, .75) 0 1px, transparent 2px),
+        radial-gradient(circle at 91% 31%, rgba(255, 255, 255, .8) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 18% 0%, rgba(25, 100, 91, .3), transparent 42%),
+        linear-gradient(180deg, #071329 0%, #10213a 58%, #1b3040 100%);
+      color: #f2f2f5;
+    }
+    body > :not(.holiday-scene):not(.snowfall) {
+      position: relative;
+      z-index: 1;
+    }
+    .holiday-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 0% 40%, rgba(30, 95, 92, .16), transparent 48%),
+        linear-gradient(180deg, transparent 72%, rgba(205, 225, 238, .12) 100%);
+    }
+    .holiday-scene svg {
+      position: absolute;
+      right: 10px;
+      bottom: 0;
+      width: 126px;
+      height: 190px;
+      opacity: .76;
+      filter: drop-shadow(0 0 12px rgba(106, 190, 166, .2));
+    }
+    .header {
+      position: relative;
+      padding: 14px 16px 10px;
+      background: linear-gradient(110deg, rgba(13, 43, 42, .84), rgba(15, 23, 39, .87) 62%, rgba(48, 29, 42, .84));
+      border-bottom-color: #364959;
+    }
+    .header .title { letter-spacing: .01em; }
+    .holiday-decor {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+      margin-right: 12px;
+      font-size: 19px;
+      filter: drop-shadow(0 0 5px rgba(255, 220, 130, .25));
+    }
+    .snowfall {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      left: var(--snow-left);
+      color: #fff;
+      font-size: var(--snow-size);
+      opacity: .75;
+      text-shadow: 0 0 6px rgba(210, 235, 255, .8);
+      animation: snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+    }
+    @keyframes snow-fall {
+      to { transform: translate3d(18px, 620px, 0) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .snowfall { display: none; }
+    }
+    .bell-wrap { background: rgba(31, 42, 59, .92); }
+    .bell-wrap:hover { background: rgba(49, 62, 81, .96); }
+    .profiles-section { background: rgba(13, 25, 40, .88); border-bottom-color: #2a4052; }
+    .profiles-head .ph-label { color: #858792; }
+    .master { background: rgba(16, 27, 42, .9); border-bottom-color: #2a4052; }
+    .switch input:checked + .slider { background: #f04452; }
+    .tabs {
+      gap: 4px;
+      margin: 10px 12px 0;
+      padding: 4px;
+      border: 1px solid #2d2e36;
+      border-radius: 12px;
+      background: rgba(17, 29, 45, .92);
+    }
+    .tab {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 5px;
+      border: 0;
+      border-radius: 8px;
+      color: #92939e;
+      font-size: 11px;
+      transition: color .15s, background .15s, box-shadow .15s;
+    }
+    .tab:hover { color: #f2f2f5; background: #25262d; }
+    .tab.active {
+      color: #fff;
+      background: #302126;
+      box-shadow: inset 0 0 0 1px #583039;
+    }
+    .tab .tab-icon {
+      display: inline-block;
+      margin: 0;
+      font-size: 14px;
+    }
+    .content { padding: 12px 12px 16px; }
+    .card {
+      background: rgba(20, 28, 43, .9);
+      border-color: rgba(91, 116, 139, .42);
+      border-radius: 12px;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .14);
+    }
+    .card-head {
+      background: rgba(31, 42, 59, .92);
+      border-bottom-color: rgba(91, 116, 139, .42);
+      letter-spacing: .06em;
+    }
+    .mode-switch {
+      background: rgba(13, 25, 40, .9);
+      border-bottom-color: #2a4052;
+    }
+    .opt:hover { background: #25262d; }
+    .chip { background: #22232a; border-color: #34353e; }
+    .chip.active {
+      background: #332126;
+      border-color: #f04452;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #f04452;
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
+  <div class="holiday-scene" aria-hidden="true">
+    <svg viewBox="0 0 126 190" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 176Q28 165 56 174T126 171V190H0Z" fill="#dceaf2" fill-opacity=".72"/>
+      <path d="M68 29 45 63h13L35 91h16L25 123h86L91 91h16L82 63h13L72 29Z" fill="#0c6548" stroke="#52a77c" stroke-opacity=".7" stroke-width="2"/>
+      <path d="M68 29 45 63h13L35 91h16L25 123h86L91 91h16L82 63h13L72 29Z" fill="url(#treeShade)" fill-opacity=".35"/>
+      <path d="M64 123h10v22H64z" fill="#79543c"/>
+      <path d="m70 8 3.8 8 8.8 1.3-6.3 6.1 1.5 8.6-7.8-4.1-7.8 4.1 1.5-8.6-6.3-6.1 8.8-1.3Z" fill="#ffe59a"/>
+      <path d="M48 63q20 13 40 0M38 91q31 18 62 0M29 122q26 12 52 0" fill="none" stroke="#f4d276" stroke-linecap="round" stroke-opacity=".85" stroke-width="2"/>
+      <circle cx="69" cy="50" r="3" fill="#f3c86b"/>
+      <circle cx="57" cy="78" r="3" fill="#e97979"/>
+      <circle cx="82" cy="82" r="3" fill="#a9d8f1"/>
+      <circle cx="49" cy="105" r="3" fill="#f3c86b"/>
+      <circle cx="72" cy="103" r="3" fill="#e97979"/>
+      <circle cx="92" cy="108" r="3" fill="#a9d8f1"/>
+      <defs>
+        <linearGradient id="treeShade" x1="0" x2="1" y1="0" y2="1">
+          <stop stop-color="#b4edb9" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#031f27" stop-opacity=".9"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="snowfall" aria-hidden="true">
+    <span class="snowflake" style="--snow-left: 4%; --snow-size: 10px; --snow-duration: 8s; --snow-delay: -2s;">❄</span>
+    <span class="snowflake" style="--snow-left: 13%; --snow-size: 7px; --snow-duration: 10s; --snow-delay: -7s;">❅</span>
+    <span class="snowflake" style="--snow-left: 22%; --snow-size: 9px; --snow-duration: 7s; --snow-delay: -4s;">❄</span>
+    <span class="snowflake" style="--snow-left: 31%; --snow-size: 6px; --snow-duration: 11s; --snow-delay: -9s;">❅</span>
+    <span class="snowflake" style="--snow-left: 40%; --snow-size: 11px; --snow-duration: 9s; --snow-delay: -1s;">❄</span>
+    <span class="snowflake" style="--snow-left: 49%; --snow-size: 7px; --snow-duration: 8s; --snow-delay: -6s;">❅</span>
+    <span class="snowflake" style="--snow-left: 58%; --snow-size: 10px; --snow-duration: 12s; --snow-delay: -3s;">❄</span>
+    <span class="snowflake" style="--snow-left: 67%; --snow-size: 6px; --snow-duration: 9s; --snow-delay: -8s;">❅</span>
+    <span class="snowflake" style="--snow-left: 76%; --snow-size: 9px; --snow-duration: 7s; --snow-delay: -5s;">❄</span>
+    <span class="snowflake" style="--snow-left: 85%; --snow-size: 7px; --snow-duration: 10s; --snow-delay: -2s;">❅</span>
+    <span class="snowflake" style="--snow-left: 94%; --snow-size: 11px; --snow-duration: 8s; --snow-delay: -7s;">❄</span>
+  </div>
   <div class="header">
     <div class="title">
       <span class="logo">🎬</span>
       <span>YouTube Feed Filter</span>
+    </div>
+    <div class="holiday-decor" aria-hidden="true">
+      <span>🎄</span>
+      <span>🎅</span>
     </div>
     <div class="bell-wrap" id="bellBtn" title="Notifications">
       <svg viewBox="0 0 24 24">
@@ -1389,12 +1589,60 @@
 
   <div id="notifPanel"></div>
 
+  <div class="mode-switch" role="radiogroup" aria-label="Configuration mode">
+    <button class="mode-button active" type="button" role="radio" data-mode="manual" aria-checked="true">Manual</button>
+    <button class="mode-button" type="button" role="radio" data-mode="developer" aria-checked="false">Developer</button>
+  </div>
+
   <div class="profiles-section">
     <div class="profiles-head">
       <span class="ph-label">Profiles</span>
       <span class="ph-active" id="activeProfileLabel"></span>
     </div>
     <div class="profiles-scroll" id="profilesScroll"></div>
+  </div>
+
+  <div class="developer-panel" id="developerPanel" hidden inert aria-hidden="true">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">{ }</span>
+        <span>Developer configuration</span>
+      </div>
+      <div class="card-body">
+        <p class="developer-description">
+        Edit the active profile settings as JSON. Valid changes apply automatically after you stop typing; you can also apply them with the button.
+        </p>
+        <label class="custom-css-label" for="developerConfig">Settings (JSON)</label>
+        <textarea id="developerConfig" class="custom-css-input" spellcheck="false"
+          aria-describedby="developerConfigHint"></textarea>
+        <div class="hint custom-css-hint" id="developerConfigHint">
+          Edit the settings object directly. Unknown setting names and invalid values are rejected.
+        </div>
+        <button class="btn btn-primary" id="applyDeveloperConfig" type="button">Apply configuration</button>
+        <div class="developer-status" id="developerConfigStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <span class="card-icon">🧩</span>
+        <span>Custom CSS</span>
+      </div>
+      <div class="card-body">
+        <label class="custom-css-label" for="customCss">Your styles for YouTube</label>
+        <textarea id="customCss" class="custom-css-input" maxlength="20000" spellcheck="false"
+          placeholder="/* Example: make video cards more rounded */&#10;ytd-rich-item-renderer { border-radius: 16px; }"></textarea>
+        <div class="hint custom-css-hint">
+          Applies automatically after you stop typing, or use Apply CSS. Global on YouTube and independent of profiles. Supports <code>html[data-yt-modern="1"]</code>. Maximum 20,000 characters.
+        </div>
+        <div class="custom-css-actions">
+          <span class="custom-css-status" id="customCssStatus" role="status">No custom CSS saved.</span>
+          <div class="custom-css-buttons">
+            <button class="btn btn-secondary" id="clearCustomCss" type="button">Clear</button>
+            <button class="btn btn-primary" id="applyCustomCss" type="button">Apply CSS</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="master">
@@ -1405,27 +1653,24 @@
     </label>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="filter">
-      <span class="tab-icon">🎯</span>Filter
+  <div class="tabs" role="tablist" aria-label="Extension sections">
+    <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="performance">
+      <span class="tab-icon" aria-hidden="true">⚡</span>Performance
     </button>
-    <button class="tab" data-tab="performance">
-      <span class="tab-icon">⚡</span>Perf
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="statistic">
+      <span class="tab-icon" aria-hidden="true">📊</span>Statistics
     </button>
-    <button class="tab" data-tab="look">
-      <span class="tab-icon">🎨</span>Look
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="look">
+      <span class="tab-icon" aria-hidden="true">🎨</span>Appearance
     </button>
-    <button class="tab" data-tab="donate">
-      <span class="tab-icon">💝</span>Donate
-    </button>
-    <button class="tab" data-tab="settings">
-      <span class="tab-icon">⚙️</span>More
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="settings">
+      <span class="tab-icon" aria-hidden="true">⚙️</span>More
     </button>
   </div>
 
   <div class="content">
 
-    <div class="tab-panel active" data-panel="filter">
+    <div class="tab-panel active" role="tabpanel" data-panel="performance">
 
       <div class="card">
         <div class="card-head">
@@ -1538,9 +1783,21 @@
         </div>
       </div>
 
-    </div>
-
-    <div class="tab-panel" data-panel="performance">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon">👑</span>
+          <span>Appearance</span>
+        </div>
+        <div class="card-body no-pad">
+          <label class="opt">
+            <div class="opt-text">
+              <span class="opt-title">Fake Premium</span>
+              <span class="opt-sub">Replace the YouTube logo with a play icon and “Premium” text</span>
+            </div>
+            <input type="checkbox" id="fakePremium" />
+          </label>
+        </div>
+      </div>
 
       <div class="card">
         <div class="card-head">
@@ -1597,13 +1854,6 @@
         <div class="card-body no-pad">
           <label class="opt green">
             <div class="opt-text">
-              <span class="opt-title">✨ Modern animations</span>
-              <span class="opt-sub">Smooth GPU-accelerated UI transitions</span>
-            </div>
-            <input type="checkbox" id="modernAnimations" />
-          </label>
-          <label class="opt green">
-            <div class="opt-text">
               <span class="opt-title">Enable optimization</span>
               <span class="opt-sub">Minimizes CPU/RAM usage on weak devices</span>
             </div>
@@ -1635,20 +1885,84 @@
               </div>
               <input type="checkbox" id="optimizeScan" />
             </label>
-            <label class="opt">
-              <div class="opt-text">
-                <span class="opt-title">Virtualize DOM</span>
-                <span class="opt-sub">Best for long scrolls (500+ videos)</span>
-              </div>
-              <input type="checkbox" id="optimizeDom" />
-            </label>
+          </div>
+          <div class="hint" style="padding: 4px 8px 10px;">
+            Off-screen cards are collapsed automatically to reduce rendering work. YouTube still keeps its video data in memory.
           </div>
         </div>
       </div>
 
     </div>
 
-    <div class="tab-panel" data-panel="look">
+    <div class="tab-panel" role="tabpanel" data-panel="statistic">
+      <div class="watch-summary">
+        <div class="watch-summary-label">YouTube time today</div>
+        <div class="watch-summary-value" id="watchTodayTime">0m</div>
+        <div class="watch-summary-sub" id="watchTodayVideos">0 videos watched</div>
+      </div>
+      <div id="watchStats"></div>
+      <button class="watch-clear" id="clearWatchStats">Clear watch history</button>
+    </div>
+
+    <div class="tab-panel" role="tabpanel" data-panel="look">
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon">🗗</span>
+          <span>Picture-in-Picture</span>
+        </div>
+        <div class="card-body no-pad">
+          <label class="opt">
+            <div class="opt-text">
+              <span class="opt-title">Enable PiP controls</span>
+              <span class="opt-sub">Show a PiP button on YouTube video players</span>
+            </div>
+            <input type="checkbox" id="pipEnabled" />
+          </label>
+          <div class="hint" style="padding: 0 8px 8px;">
+            Click the player button to open PiP. Browsers require a user gesture.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon">✨</span>
+          <span>Site style</span>
+        </div>
+        <div class="card-body">
+          <div class="focus-setup">
+            <div class="focus-row">
+              <label for="siteFont">Font</label>
+              <select id="siteFont" class="focus-select">
+                <option value="default">YouTube default</option>
+                <option value="arial">Arial</option>
+                <option value="system">System</option>
+                <option value="serif">Georgia (serif)</option>
+              </select>
+            </div>
+            <div class="focus-row">
+              <label for="textSize">Text size</label>
+              <select id="textSize" class="focus-select">
+                <option value="default">Default</option>
+                <option value="small">Smaller</option>
+                <option value="large">Larger</option>
+              </select>
+            </div>
+            <div class="focus-row">
+              <label for="cardStyle">Corners</label>
+              <select id="cardStyle" class="focus-select">
+                <option value="default">YouTube style</option>
+                <option value="sharp">Sharp</option>
+                <option value="rounded">Extra rounded</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint" style="padding: 8px 8px 0;">
+            Personalize YouTube typography, readability, and video-card corners.
+          </div>
+        </div>
+      </div>
 
       <div class="card">
         <div class="card-head">
@@ -1704,37 +2018,7 @@
 
     </div>
 
-    <div class="tab-panel" data-panel="donate">
-
-      <div class="card">
-        <div class="donate-hero">
-          <span class="dh-icon">💝</span>
-          <div class="dh-title">Support the developer</div>
-          <div class="dh-sub">Unlock exclusive features and support<br>the development of this extension!</div>
-        </div>
-        <div class="card-body">
-          <button class="donate-fake-btn" data-tier="coffee">
-            ☕ Buy me a coffee — $3
-          </button>
-          <button class="donate-fake-btn gold" data-tier="gold">
-            👑 Gold supporter — $10
-          </button>
-          <button class="donate-fake-btn diamond" data-tier="diamond">
-            💎 Diamond legend — $50
-          </button>
-          <button class="donate-fake-btn" data-tier="custom" style="background:#2a2a2a;">
-            🎁 Custom amount
-          </button>
-
-          <div class="donate-note">
-            Every donation helps keep this extension free and updated ❤️
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="tab-panel" data-panel="settings">
+    <div class="tab-panel" role="tabpanel" data-panel="settings">
 
       <div class="card" id="updateBox">
         <div class="card-head">
@@ -1791,23 +2075,6 @@
   </div>
 
   <div class="toast" id="toast"></div>
-
-  <div class="joke-overlay" id="jokeOverlay">
-    <div class="joke-modal">
-      <span class="jm-icon">🎉</span>
-      <div class="jm-title">It's a joke!</div>
-      <div class="jm-text">
-        <b>There are no donation perks.</b><br><br>
-        If you enjoy using this extension, just leave a
-        <b>GitHub star ⭐</b> — it means a lot!<br><br>
-        Thank you! ❤️
-      </div>
-      <div class="jm-actions">
-        <button class="jm-btn star" id="jokeStar">⭐ Star on GitHub</button>
-        <button class="jm-btn close" id="jokeClose">Close</button>
-      </div>
-    </div>
-  </div>
 
   <div class="modal-overlay" id="profileModal">
     <div class="modal">

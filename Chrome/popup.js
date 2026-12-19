@@ -3,10 +3,15 @@ const DEFAULT_SETTINGS = {
   blockedCategories: [],
   customKeywords: [],
   videoSize: "default",
+  siteFont: "default",
+  textSize: "default",
+  cardStyle: "default",
+  pipEnabled: true,
   hideShorts: false,
   hideWatched: true,
   hideRussian: false,
   hideEnglish: false,
+  fakePremium: false,
   blockAds: true,
   blockAdsVideo: true,
   blockAdsBanners: true,
@@ -17,10 +22,9 @@ const DEFAULT_SETTINGS = {
   optimizeVideos: true,
   optimizeEffects: true,
   optimizeScan: true,
-  optimizeDom: true,
-  modernAnimations: true,
   activeThemeId: "default"
 };
+const MAX_CUSTOM_CSS_LENGTH = 20000;
 
 const PRESETS = {
   work: {
@@ -45,11 +49,14 @@ const PRESETS = {
   }
 };
 
-const GITHUB_URL = "https://github.com/Yrashka200/youtube-fliter";
 
 let settings = { ...DEFAULT_SETTINGS };
 let profiles = [];
 let activeProfileId = null;
+let customCss = "";
+let uiMode = "manual";
+let developerConfigTimer = null;
+let customCssTimer = null;
 
 let themes = [];
 const DEFAULT_THEME = {
@@ -95,7 +102,7 @@ function themeUid() {
 function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
 
 function save() {
-  chrome.storage.sync.set({ settings, profiles, activeProfileId });
+  chrome.storage.sync.set({ settings, profiles, activeProfileId, uiMode });
   chrome.storage.local.set({ themes });
   chrome.storage.local.set({ focusState });
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -590,6 +597,77 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+function localDateKey(date) {
+  const pad = (value) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function formatWatchDuration(seconds) {
+  const total = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  const remainingSeconds = total % 60;
+  if (hours) return `${hours}h ${minutes}m`;
+  if (minutes) return `${minutes}m`;
+  return `${remainingSeconds}s`;
+}
+
+function renderWatchStats(stats) {
+  const container = document.getElementById("watchStats");
+  const todayKey = localDateKey(new Date());
+  const safeStats = stats && typeof stats === "object" && !Array.isArray(stats) ? stats : {};
+  const days = Object.keys(safeStats).filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date)).sort().reverse();
+  const todayEntries = Object.values(safeStats[todayKey] || {}).filter(entry =>
+    entry && Number.isFinite(entry.seconds) && entry.seconds > 0
+  );
+  const todaySeconds = todayEntries.reduce((total, entry) => total + entry.seconds, 0);
+
+  document.getElementById("watchTodayTime").textContent = formatWatchDuration(todaySeconds);
+  document.getElementById("watchTodayVideos").textContent =
+    `${todayEntries.length} ${todayEntries.length === 1 ? "video" : "videos"} watched`;
+
+  if (!days.length) {
+    container.innerHTML = '<div class="watch-empty">Your daily watch time and videos will appear here after you watch YouTube.</div>';
+    return;
+  }
+
+  container.innerHTML = days.map((date) => {
+    const entries = Object.entries(safeStats[date] || {})
+      .filter(([, entry]) => entry && Number.isFinite(entry.seconds) && entry.seconds > 0)
+      .sort((a, b) => b[1].seconds - a[1].seconds);
+    const total = entries.reduce((sum, [, entry]) => sum + entry.seconds, 0);
+    const dayDate = new Date(`${date}T12:00:00`);
+    const label = date === todayKey
+      ? "Today"
+      : dayDate.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    const rows = entries.map(([videoId, entry]) => {
+      const videoUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+      const title = entry.title || "Untitled video";
+      return `<tr>
+        <td><a class="watch-title" href="${escapeHtml(videoUrl)}" target="_blank" rel="noreferrer" title="${escapeHtml(title)}">${escapeHtml(title)}</a></td>
+        <td>${formatWatchDuration(entry.seconds)}</td>
+      </tr>`;
+    }).join("");
+
+    return `<section class="watch-day">
+      <div class="watch-day-head">
+        <span class="watch-day-date">${escapeHtml(label)}</span>
+        <span class="watch-day-total">${formatWatchDuration(total)} · ${entries.length} ${entries.length === 1 ? "video" : "videos"}</span>
+      </div>
+      <table class="watch-table">
+        <thead><tr><th>Video</th><th>Time</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </section>`;
+  }).join("");
+}
+
+function loadWatchStats() {
+  chrome.storage.local.get(["youtubeWatchStats"], (result) => {
+    renderWatchStats(result.youtubeWatchStats);
+  });
+}
+
 function renderOptSubs() {
   const subs = document.getElementById("optSubs");
   if (subs) subs.classList.toggle("open", !!settings.optimize);
@@ -620,6 +698,8 @@ function renderChips() {
 
 function render() {
   document.getElementById("enabled").checked = settings.enabled;
+  document.getElementById("pipEnabled").checked = settings.pipEnabled !== false;
+  document.getElementById("fakePremium").checked = !!settings.fakePremium;
   document.getElementById("blockAds").checked = settings.blockAds !== false;
   document.getElementById("blockAdsVideo").checked = settings.blockAdsVideo !== false;
   document.getElementById("blockAdsBanners").checked = settings.blockAdsBanners !== false;
@@ -630,12 +710,13 @@ function render() {
   document.getElementById("optimizeVideos").checked = settings.optimizeVideos !== false;
   document.getElementById("optimizeEffects").checked = settings.optimizeEffects !== false;
   document.getElementById("optimizeScan").checked = settings.optimizeScan !== false;
-  document.getElementById("optimizeDom").checked = settings.optimizeDom !== false;
-  document.getElementById("modernAnimations").checked = settings.modernAnimations !== false;
   document.getElementById("hideShorts").checked = settings.hideShorts;
   document.getElementById("hideWatched").checked = settings.hideWatched;
   document.getElementById("hideRussian").checked = settings.hideRussian;
   document.getElementById("hideEnglish").checked = settings.hideEnglish;
+  document.getElementById("siteFont").value = settings.siteFont;
+  document.getElementById("textSize").value = settings.textSize;
+  document.getElementById("cardStyle").value = settings.cardStyle;
 
   renderOptSubs();
   renderMaster();
@@ -645,6 +726,7 @@ function render() {
   renderProfilesBar();
   populateFocusProfiles();
   renderFocusBanner();
+  updateDeveloperEditor();
 
   const list = document.getElementById("kwList");
   list.innerHTML = "";
@@ -668,6 +750,190 @@ function render() {
     };
   });
 }
+
+function updateCustomCssEditor(message, isError = false) {
+  const input = document.getElementById("customCss");
+  if (!input) return;
+  if (document.activeElement !== input) input.value = customCss;
+
+  const status = document.getElementById("customCssStatus");
+  status.textContent = message || (customCss ? "Saved globally." : "No custom CSS saved.");
+  status.classList.toggle("error", !!isError);
+}
+
+function saveCustomCss(value) {
+  if (uiMode !== "developer") return;
+  if (value.length > MAX_CUSTOM_CSS_LENGTH) {
+    updateCustomCssEditor("CSS exceeds the 20,000 character limit.", true);
+    return;
+  }
+
+  chrome.storage.local.set({ youtubeCustomCss: value }, () => {
+    if (chrome.runtime.lastError) {
+      updateCustomCssEditor(`Could not save CSS: ${chrome.runtime.lastError.message}`, true);
+      return;
+    }
+    customCss = value;
+    updateCustomCssEditor(value ? "Saved and applied to YouTube." : "Custom CSS cleared.");
+    showToast(value ? "✔ Custom CSS applied" : "✔ Custom CSS cleared", "ok");
+  });
+}
+
+document.getElementById("customCss").addEventListener("input", () => {
+  updateCustomCssEditor("Changes will apply automatically…");
+  clearTimeout(customCssTimer);
+  customCssTimer = setTimeout(() => {
+    if (uiMode === "developer") {
+      saveCustomCss(document.getElementById("customCss").value);
+    }
+  }, 600);
+});
+document.getElementById("applyCustomCss").onclick = () => {
+  saveCustomCss(document.getElementById("customCss").value);
+};
+document.getElementById("clearCustomCss").onclick = () => {
+  document.getElementById("customCss").value = "";
+  saveCustomCss("");
+};
+
+function updateDeveloperEditor(force = false) {
+  const editor = document.getElementById("developerConfig");
+  if (!editor || (!force && document.activeElement === editor)) return;
+  editor.value = JSON.stringify(settings, null, 2);
+}
+
+function setDeveloperConfigStatus(message, isError = false) {
+  const status = document.getElementById("developerConfigStatus");
+  status.textContent = message;
+  status.classList.toggle("error", isError);
+}
+
+function validateDeveloperSettings(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error('"settings" must be a JSON object.');
+  }
+
+  const knownKeys = Object.keys(DEFAULT_SETTINGS);
+  const unknownKey = Object.keys(value).find(key => !knownKeys.includes(key));
+  if (unknownKey) throw new Error(`Unknown setting: "${unknownKey}".`);
+
+  const next = { ...DEFAULT_SETTINGS };
+  for (const [key, settingValue] of Object.entries(value)) {
+    const defaultValue = DEFAULT_SETTINGS[key];
+    if (Array.isArray(defaultValue)) {
+      if (!Array.isArray(settingValue) || !settingValue.every(item => typeof item === "string")) {
+        throw new Error(`"${key}" must be an array of strings.`);
+      }
+    } else if (typeof settingValue !== typeof defaultValue) {
+      throw new Error(`"${key}" must be ${typeof defaultValue}.`);
+    }
+    next[key] = settingValue;
+  }
+
+  if (!["default", "small", "medium", "large", "cinema"].includes(next.videoSize)) {
+    throw new Error('"videoSize" must be default, small, medium, large, or cinema.');
+  }
+  if (!["default", "arial", "system", "serif"].includes(next.siteFont)) {
+    throw new Error('"siteFont" must be default, arial, system, or serif.');
+  }
+  if (!["default", "small", "large"].includes(next.textSize)) {
+    throw new Error('"textSize" must be default, small, or large.');
+  }
+  if (!["default", "sharp", "rounded"].includes(next.cardStyle)) {
+    throw new Error('"cardStyle" must be default, sharp, or rounded.');
+  }
+  return next;
+}
+
+function applyDeveloperConfig(automatic = false) {
+  if (uiMode !== "developer") return;
+  if (focusState.active) {
+    setDeveloperConfigStatus("Stop Focus mode before applying configuration.", true);
+    return;
+  }
+
+  try {
+    const config = JSON.parse(document.getElementById("developerConfig").value);
+    if (!config || typeof config !== "object" || Array.isArray(config)) {
+      throw new Error("Configuration must be a JSON object.");
+    }
+    let settingsConfig = config;
+    if (Object.prototype.hasOwnProperty.call(config, "settings")) {
+      const unknownKey = Object.keys(config).find(key => key !== "settings");
+      if (unknownKey) throw new Error(`Unknown configuration key: "${unknownKey}".`);
+      settingsConfig = config.settings;
+    }
+
+    const nextSettings = validateDeveloperSettings(settingsConfig);
+    settings = nextSettings;
+    saveCurrentToProfile();
+    save();
+    render();
+    chrome.runtime.sendMessage({
+      type: "applyAdBlock",
+      enabled: settings.enabled !== false && settings.blockAds !== false && settings.blockAdsNetwork !== false
+    });
+    setDeveloperConfigStatus(automatic ? "Changes applied." : "Configuration applied.");
+    if (!automatic) showToast("✔ Developer configuration applied", "ok");
+  } catch (error) {
+    setDeveloperConfigStatus(error.message, true);
+  }
+}
+
+document.getElementById("developerConfig").addEventListener("input", () => {
+  if (uiMode !== "developer") return;
+  setDeveloperConfigStatus("Changes will apply automatically…");
+  clearTimeout(developerConfigTimer);
+  developerConfigTimer = setTimeout(() => applyDeveloperConfig(true), 600);
+});
+
+function renderUiMode() {
+  const isDeveloper = uiMode === "developer";
+  const manualElements = document.querySelectorAll(".profiles-section, .master, .tabs, .content");
+  const developerPanel = document.getElementById("developerPanel");
+  const setActive = (elements, active) => {
+    elements.forEach(element => {
+      element.hidden = !active;
+      element.inert = !active;
+      element.setAttribute("aria-hidden", String(!active));
+    });
+  };
+
+  if (isDeveloper) {
+    setActive(manualElements, false);
+    setActive([developerPanel], true);
+  } else {
+    setActive([developerPanel], false);
+    setActive(manualElements, true);
+  }
+
+  document.querySelectorAll(".mode-button").forEach(button => {
+    const active = button.dataset.mode === uiMode;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-checked", String(active));
+  });
+  updateDeveloperEditor();
+}
+
+document.querySelectorAll(".mode-button").forEach(button => {
+  button.onclick = () => {
+    if (uiMode === "developer" && button.dataset.mode !== "developer") {
+      clearTimeout(developerConfigTimer);
+      clearTimeout(customCssTimer);
+      applyDeveloperConfig(true);
+      saveCustomCss(document.getElementById("customCss").value);
+    }
+    uiMode = button.dataset.mode === "developer" ? "developer" : "manual";
+    renderUiMode();
+    chrome.storage.sync.set({ uiMode }, () => {
+      if (chrome.runtime.lastError) {
+        showToast(`⚠ Could not save mode: ${chrome.runtime.lastError.message}`, "err");
+      }
+    });
+  };
+});
+
+document.getElementById("applyDeveloperConfig").onclick = applyDeveloperConfig;
 
 function renderUpdate(state) {
   const versionEl = document.getElementById("versionInfo");
@@ -845,11 +1111,17 @@ document.getElementById("pmDelete").onclick = () => {
 
 document.querySelectorAll(".tab").forEach(tab => {
   tab.onclick = () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(t => {
+      t.classList.remove("active");
+      t.setAttribute("aria-selected", "false");
+    });
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
     tab.classList.add("active");
-    const panel = document.querySelector(`[data-panel="${tab.dataset.tab}"]`);
-    if (panel) panel.classList.add("active");
+    tab.setAttribute("aria-selected", "true");
+    document.querySelectorAll(`[data-panel="${tab.dataset.tab}"]`).forEach(panel => {
+      panel.classList.add("active");
+    });
+    if (tab.dataset.tab === "statistic") loadWatchStats();
   };
 });
 
@@ -879,19 +1151,41 @@ document.querySelectorAll(".size-btn").forEach(btn => {
   };
 });
 
-document.querySelectorAll(".donate-fake-btn").forEach(btn => {
-  btn.onclick = () => { document.getElementById("jokeOverlay").classList.add("open"); };
+[
+  ["siteFont", ["default", "arial", "system", "serif"]],
+  ["textSize", ["default", "small", "large"]],
+  ["cardStyle", ["default", "sharp", "rounded"]]
+].forEach(([id, values]) => {
+  const select = document.getElementById(id);
+  select.onchange = () => {
+    if (focusState.active || !values.includes(select.value)) {
+      select.value = settings[id];
+      return;
+    }
+    settings[id] = select.value;
+    saveCurrentToProfile();
+    save();
+  };
 });
-document.getElementById("jokeClose").onclick = () => {
-  document.getElementById("jokeOverlay").classList.remove("open");
+
+document.getElementById("clearWatchStats").onclick = () => {
+  if (!confirm("Clear all saved YouTube watch history?")) return;
+  chrome.storage.local.remove("youtubeWatchStats", () => {
+    if (chrome.runtime.lastError) {
+      showToast(`⚠ ${chrome.runtime.lastError.message}`, "err");
+      return;
+    }
+    renderWatchStats({});
+    showToast("✔ Watch history cleared", "ok");
+  });
 };
-document.getElementById("jokeStar").onclick = () => {
-  chrome.tabs.create({ url: GITHUB_URL });
-  document.getElementById("jokeOverlay").classList.remove("open");
-};
-document.getElementById("jokeOverlay").onclick = (e) => {
-  if (e.target.id === "jokeOverlay") e.target.classList.remove("open");
-};
+
+loadWatchStats();
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "local" && changes.youtubeWatchStats) {
+    renderWatchStats(changes.youtubeWatchStats.newValue);
+  }
+});
 
 /* ===== Updates ===== */
 
@@ -939,7 +1233,8 @@ function exportSettings() {
     settings,
     profiles,
     activeProfileId,
-    themes: exportThemes
+    themes: exportThemes,
+    customCss
   };
 
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -961,6 +1256,10 @@ function importSettings(file) {
     try {
       const data = JSON.parse(e.target.result);
       if (!data || data._type !== "youtube-feed-filter-settings") throw new Error("Invalid settings file");
+      if (Object.prototype.hasOwnProperty.call(data, "customCss") &&
+          (typeof data.customCss !== "string" || data.customCss.length > MAX_CUSTOM_CSS_LENGTH)) {
+        throw new Error("Custom CSS must be text no longer than 20,000 characters");
+      }
 
       if (data.settings) {
         const merged = { ...DEFAULT_SETTINGS };
@@ -994,6 +1293,17 @@ function importSettings(file) {
         themes = imported;
       }
 
+      if (Object.prototype.hasOwnProperty.call(data, "customCss")) {
+        customCss = data.customCss;
+        chrome.storage.local.set({ youtubeCustomCss: customCss }, () => {
+          if (chrome.runtime.lastError) {
+            showToast(`⚠ Could not restore custom CSS: ${chrome.runtime.lastError.message}`, "err");
+            return;
+          }
+          updateCustomCssEditor();
+        });
+      }
+
       activeProfileId = data.activeProfileId || null;
 
       save();
@@ -1016,6 +1326,16 @@ document.getElementById("enabled").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.enabled; return; }
   settings.enabled = e.target.checked;
   renderMaster(); saveCurrentToProfile(); save();
+};
+document.getElementById("pipEnabled").onchange = (e) => {
+  if (focusState.active) { e.target.checked = settings.pipEnabled !== false; return; }
+  settings.pipEnabled = e.target.checked;
+  saveCurrentToProfile(); save();
+};
+document.getElementById("fakePremium").onchange = (e) => {
+  if (focusState.active) { e.target.checked = !!settings.fakePremium; return; }
+  settings.fakePremium = e.target.checked;
+  saveCurrentToProfile(); save();
 };
 document.getElementById("blockAds").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.blockAds !== false; return; }
@@ -1060,14 +1380,6 @@ document.getElementById("optimizeScan").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.optimizeScan !== false; return; }
   settings.optimizeScan = e.target.checked; saveCurrentToProfile(); save();
 };
-document.getElementById("optimizeDom").onchange = (e) => {
-  if (focusState.active) { e.target.checked = settings.optimizeDom !== false; return; }
-  settings.optimizeDom = e.target.checked; saveCurrentToProfile(); save();
-};
-document.getElementById("modernAnimations").onchange = (e) => {
-  if (focusState.active) { e.target.checked = settings.modernAnimations !== false; return; }
-  settings.modernAnimations = e.target.checked; saveCurrentToProfile(); save();
-};
 document.getElementById("hideShorts").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.hideShorts; return; }
   settings.hideShorts = e.target.checked; saveCurrentToProfile(); save();
@@ -1106,9 +1418,16 @@ document.getElementById("reset").onclick = () => {
   profiles = [];
   activeProfileId = null;
   themes = [];
+  customCss = "";
+  chrome.storage.local.remove("youtubeCustomCss", () => {
+    if (chrome.runtime.lastError) {
+      showToast(`⚠ Could not clear custom CSS: ${chrome.runtime.lastError.message}`, "err");
+    }
+  });
   ensureThemes();
   save();
   render();
+  updateCustomCssEditor();
   chrome.runtime.sendMessage({ type: "applyAdBlock", enabled: true });
   showToast("✔ Reset complete", "ok");
 };
@@ -1150,10 +1469,11 @@ chrome.storage.local.get(["focusState"], (r) => {
   }
 });
 
-chrome.storage.sync.get(["settings", "profiles", "activeProfileId"], (res) => {
+chrome.storage.sync.get(["settings", "profiles", "activeProfileId", "uiMode"], (res) => {
   if (res.settings) settings = { ...DEFAULT_SETTINGS, ...res.settings };
   profiles = Array.isArray(res.profiles) ? res.profiles : [];
   activeProfileId = res.activeProfileId || null;
+  uiMode = res.uiMode === "developer" ? "developer" : "manual";
 
   if (!Array.isArray(res.profiles) && res.settings) {
     profiles = [{ id: uid(), name: "Default", icon: "⭐", settings: { ...DEFAULT_SETTINGS, ...res.settings } }];
@@ -1161,12 +1481,18 @@ chrome.storage.sync.get(["settings", "profiles", "activeProfileId"], (res) => {
     chrome.storage.sync.set({ profiles, activeProfileId });
   }
 
-  chrome.storage.local.get(["themes"], (r2) => {
+  chrome.storage.local.get(["themes", "youtubeCustomCss"], (r2) => {
     themes = Array.isArray(r2.themes) ? r2.themes : [];
+    customCss = typeof r2.youtubeCustomCss === "string" &&
+      r2.youtubeCustomCss.length <= MAX_CUSTOM_CSS_LENGTH
+      ? r2.youtubeCustomCss
+      : "";
     ensureThemes();
     if (!settings.activeThemeId || !themes.find(t => t.id === settings.activeThemeId)) {
       settings.activeThemeId = "default";
     }
+    updateCustomCssEditor();
+    renderUiMode();
     render();
     if (focusState.active) renderFocusBanner();
   });
@@ -1177,5 +1503,15 @@ chrome.storage.onChanged.addListener((changes, area) => {
     themes = Array.isArray(changes.themes.newValue) ? changes.themes.newValue : [];
     ensureThemes();
     renderThemes();
+  }
+  if (area === "local" && changes.youtubeCustomCss) {
+    const updatedCss = changes.youtubeCustomCss.newValue;
+    if (typeof updatedCss === "string" && updatedCss.length <= MAX_CUSTOM_CSS_LENGTH) {
+      customCss = updatedCss;
+      updateCustomCssEditor();
+    } else {
+      customCss = "";
+      updateCustomCssEditor("Saved CSS is invalid or exceeds 20,000 characters.", true);
+    }
   }
 });
