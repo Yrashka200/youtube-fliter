@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.3] - 2026-12-19
+
+### Changed
+- Added a festive winter-night theme to the popup, with a starry sky, moon, Christmas tree, Santa, and falling snow
+- Made popup panels translucent to keep the winter background visible while preserving readability
+- Disabled snowfall when reduced motion is enabled
+
 
 ## [1.5.0] - 2026-10-07
 ## Changes:
