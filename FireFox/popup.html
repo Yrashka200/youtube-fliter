@@ -1451,6 +1451,53 @@
       outline: 2px solid #f04452;
       outline-offset: 2px;
     }
+    body {
+      background-color: #071525;
+      background-image:
+        radial-gradient(1px 1px at 22px 35px, rgba(226, 240, 255, .72) 98%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 82px 96px, rgba(197, 221, 248, .5) 98%, transparent 100%),
+        linear-gradient(180deg, #081525 0%, #10243b 55%, #0b1727 100%);
+      background-size: 150px 180px, 220px 240px, 100% 100%;
+      background-position: 0 0, 0 0, 0 0;
+      animation: winter-snowfall 28s linear infinite;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      opacity: .3;
+      background-image:
+        radial-gradient(1.2px 1.2px at 32px 48px, rgba(240, 248, 255, .9) 98%, transparent 100%),
+        radial-gradient(1.6px 1.6px at 112px 92px, rgba(220, 236, 255, .75) 98%, transparent 100%),
+        radial-gradient(1px 1px at 68px 156px, rgba(255, 255, 255, .8) 98%, transparent 100%);
+      background-size: 190px 230px, 260px 300px, 320px 260px;
+      animation: winter-snow-overlay 22s linear infinite;
+    }
+    @keyframes winter-snowfall {
+      to { background-position: 0 180px, 0 240px, 0 0; }
+    }
+    @keyframes winter-snow-overlay {
+      to { background-position: 0 230px, 0 300px, 0 260px; }
+    }
+    .header,
+    .mode-switch,
+    .profiles-section {
+      background-color: rgba(10, 25, 43, .92);
+      border-bottom-color: rgba(144, 184, 220, .16);
+    }
+    .master { background: rgba(15, 32, 51, .94); border-bottom-color: rgba(144, 184, 220, .16); }
+    .bell-wrap { background: rgba(35, 57, 81, .9); }
+    .tabs { background: rgba(16, 35, 57, .92); border-color: rgba(144, 184, 220, .2); }
+    .mode-button { background: rgba(35, 55, 78, .9); border-color: rgba(144, 184, 220, .2); }
+    .card { background: rgba(14, 29, 47, .94); border-color: rgba(138, 174, 208, .16); }
+    .card-head { background: rgba(25, 45, 68, .9); border-bottom-color: rgba(138, 174, 208, .16); }
+    .chip { background: rgba(30, 49, 72, .82); border-color: rgba(144, 184, 220, .18); }
+    @media (prefers-reduced-motion: reduce) {
+      body,
+      body::before { animation: none; }
+    }
   </style>
 </head>
 <body>
