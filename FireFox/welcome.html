@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -9,8 +9,8 @@
     :root {
       color-scheme: dark;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #f5f5f5;
-      background: #101113;
+      color: #fffaf3;
+      background: #07151a;
       font-synthesis: none;
     }
 
@@ -22,8 +22,22 @@
       margin: 0;
       padding: 48px 20px;
       background:
-        radial-gradient(ellipse at 50% -20%, rgba(255, 40, 40, .18), transparent 55%),
-        #101113;
+        radial-gradient(circle at 15% 12%, rgba(255, 213, 128, .14), transparent 24%),
+        radial-gradient(circle at 85% 18%, rgba(95, 220, 181, .12), transparent 25%),
+        linear-gradient(135deg, #07151a 0%, #10252a 55%, #1a2822 100%);
+    }
+
+    body::before {
+      content: "❄  ✦  ❄     ❅     ✦  ❄     ❅";
+      position: fixed;
+      inset: 18px 0 auto;
+      z-index: -1;
+      overflow: hidden;
+      color: rgba(221, 245, 255, .26);
+      font-size: 22px;
+      letter-spacing: 28px;
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     button, input, select { font: inherit; }
@@ -36,9 +50,9 @@
       width: 44px;
       height: 44px;
       place-items: center;
-      border: 1px solid #452323;
+      border: 1px solid #58766f;
       border-radius: 14px;
-      background: #251616;
+      background: linear-gradient(145deg, #18352f, #263b2d);
       font-size: 23px;
     }
     .brand-name { font-size: 14px; font-weight: 750; letter-spacing: .02em; }
@@ -46,14 +60,16 @@
 
     .card {
       overflow: hidden;
-      border: 1px solid #2b2c31;
+      border: 1px solid rgba(151, 195, 178, .24);
       border-radius: 20px;
-      background: rgba(25, 26, 30, .96);
-      box-shadow: 0 24px 80px rgba(0, 0, 0, .35);
+      background:
+        linear-gradient(rgba(18, 32, 34, .96), rgba(18, 32, 34, .96)) padding-box,
+        linear-gradient(135deg, rgba(255, 218, 137, .55), rgba(88, 190, 151, .35)) border-box;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .42), 0 0 36px rgba(101, 209, 169, .06);
     }
     .card-head { padding: 32px 38px 22px; }
     .eyebrow {
-      color: #ff7777;
+      color: #ffd98a;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: .13em;
@@ -62,8 +78,8 @@
     h1 { margin: 10px 0 8px; font-size: clamp(26px, 5vw, 36px); letter-spacing: -.035em; }
     .lead { max-width: 650px; margin: 0; color: #b7b8bf; font-size: 15px; line-height: 1.65; }
 
-    .progress { height: 3px; background: #303137; }
-    .progress-fill { width: 0; height: 100%; background: #ff3838; transition: width .25s ease; }
+    .progress { height: 3px; background: #24403b; }
+    .progress-fill { width: 0; height: 100%; background: linear-gradient(90deg, #58c79f, #ffd98a); transition: width .25s ease; }
     .content { padding: 28px 38px 30px; }
     .step { display: none; animation: appear .2s ease-out; }
     .step.active { display: block; }
@@ -75,7 +91,7 @@
       margin: 0 0 20px;
       padding: 13px 15px;
       border: 1px solid #35363c;
-      border-left: 3px solid #ff5555;
+      border-left: 3px solid #ffd98a;
       border-radius: 10px;
       background: #202126;
       color: #d3d3d8;
@@ -89,12 +105,12 @@
       padding: 18px;
       text-align: left;
       color: #f5f5f5;
-      border: 1px solid #393a40;
+      border: 1px solid #3b5550;
       border-radius: 14px;
-      background: #202126;
+      background: rgba(23, 43, 42, .92);
       transition: border-color .15s, background .15s, transform .15s;
     }
-    .choice:hover { transform: translateY(-2px); border-color: #ff5555; background: #271d1f; }
+    .choice:hover { transform: translateY(-2px); border-color: #69cfa9; background: #1d3a35; }
     .choice-icon { display: block; margin-bottom: 11px; font-size: 23px; }
     .choice strong { display: block; margin-bottom: 5px; font-size: 14px; }
     .choice span:last-child { color: #a9aab1; font-size: 12px; line-height: 1.5; }
@@ -169,8 +185,8 @@
       font-weight: 700;
     }
     .btn:hover { background: #303137; }
-    .btn.primary { border-color: #f23838; background: #ed3030; color: white; }
-    .btn.primary:hover { background: #ff4545; }
+    .btn.primary { border-color: #d9b45e; background: linear-gradient(135deg, #b82f32, #8e2931); color: #fffaf3; }
+    .btn.primary:hover { background: linear-gradient(135deg, #cf3b3f, #a33238); }
     .btn:disabled { opacity: .45; cursor: default; }
     .footer[hidden] { display: none; }
     .success { padding: 26px 0 12px; text-align: center; }
@@ -202,7 +218,7 @@
 <body>
   <main class="shell">
     <div class="brand">
-      <div class="brand-icon" aria-hidden="true">🎬</div>
+      <div class="brand-icon" aria-hidden="true">ðŸŽ¬</div>
       <div>
         <div class="brand-name">YouTube Feed Filter</div>
         <div class="brand-caption">A calmer, more personal YouTube</div>
@@ -211,9 +227,9 @@
 
     <section class="card" aria-labelledby="pageTitle">
       <header class="card-head">
-        <div class="eyebrow" id="eyebrow">Let’s set things up</div>
-        <h1 id="pageTitle">Welcome!</h1>
-        <p class="lead" id="pageLead">Thank you for installing YouTube Feed Filter! A few quick choices will shape your YouTube experience. You can change everything later.</p>
+        <div class="eyebrow" id="eyebrow">Welcome</div>
+        <h1 id="pageTitle">Welcome to YouTube Feed Filter!</h1>
+        <p class="lead" id="pageLead">A few quick choices will shape your YouTube experience. You can change everything later.</p>
       </header>
       <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
       <div class="content">
@@ -222,13 +238,13 @@
           <p class="description">Choose the path that feels right. You can load a config file or create your own.</p>
           <div class="choice-grid">
             <button type="button" class="choice" id="newUser">
-              <span class="choice-icon" aria-hidden="true">👋</span>
+              <span class="choice-icon" aria-hidden="true">ðŸ‘‹</span>
               <strong>No, this is my first time</strong>
               <span>Guide me through the features, then help me create a profile.</span>
             </button>
             <button type="button" class="choice" id="returningUser">
-              <span class="choice-icon" aria-hidden="true">⚙️</span>
-              <strong>Yes, I’ve used it before</strong>
+              <span class="choice-icon" aria-hidden="true">âš™ï¸</span>
+              <strong>Yes, Iâ€™ve used it before</strong>
               <span>Load a configuration file or build a new config.</span>
             </button>
           </div>
@@ -239,12 +255,12 @@
           <p class="description">Load a YouTube Feed Filter configuration file, or create a new config from scratch.</p>
           <div class="choice-grid">
             <button type="button" class="choice" id="uploadConfig">
-              <span class="choice-icon" aria-hidden="true">📂</span>
+              <span class="choice-icon" aria-hidden="true">ðŸ“‚</span>
               <strong>Load a config file</strong>
               <span>Select a JSON file exported from YouTube Feed Filter.</span>
             </button>
             <button type="button" class="choice" id="buildConfig">
-              <span class="choice-icon" aria-hidden="true">🛠</span>
+              <span class="choice-icon" aria-hidden="true">ðŸ› </span>
               <strong>Build a new config</strong>
               <span>Choose each filter and setting yourself.</span>
             </button>
@@ -257,13 +273,13 @@
           <h2>Make your feed yours</h2>
           <p class="description">YouTube Feed Filter works on your YouTube pages. Your choices are saved in a profile you can switch or edit from the extension popup.</p>
           <div class="guide-note">
-            You’ll choose topics and words to hide, language filters, Shorts and watched-video behavior, video layout, ads, and performance options. Existing profiles are kept as they are.
+            Youâ€™ll choose topics and words to hide, language filters, Shorts and watched-video behavior, video layout, ads, and performance options. Existing profiles are kept as they are.
           </div>
           <div class="grid">
-            <div class="option"><span aria-hidden="true">📂</span><span>Topic filters</span></div>
-            <div class="option"><span aria-hidden="true">🌍</span><span>Language & keywords</span></div>
-            <div class="option"><span aria-hidden="true">📱</span><span>Feed & layout</span></div>
-            <div class="option"><span aria-hidden="true">🛡</span><span>Ads & performance</span></div>
+            <div class="option"><span aria-hidden="true">ðŸ“‚</span><span>Topic filters</span></div>
+            <div class="option"><span aria-hidden="true">ðŸŒ</span><span>Language & keywords</span></div>
+            <div class="option"><span aria-hidden="true">ðŸ“±</span><span>Feed & layout</span></div>
+            <div class="option"><span aria-hidden="true">ðŸ›¡</span><span>Ads & performance</span></div>
           </div>
           <div class="guide-note" style="margin-top:16px;margin-bottom:0">
             Later, the popup also lets you create more profiles, start a timed Focus session, customize the YouTube background, view watch-time stats, and import or export a backup.
@@ -272,20 +288,20 @@
 
         <section class="step" data-step="topics">
           <h2>Choose topics to hide</h2>
-          <p class="description">Select any categories you don’t want in your recommendations. Leave them all unchecked to keep every topic.</p>
+          <p class="description">Select any categories you donâ€™t want in your recommendations. Leave them all unchecked to keep every topic.</p>
           <div class="guide-note" data-guide>
             The extension checks video titles, channel names, and descriptions for topic signals. Topic matching is automatic; you can fine-tune it later in the popup.
           </div>
           <div class="options">
-            <label class="option"><input type="checkbox" data-category="games" />🎮 Games</label>
-            <label class="option"><input type="checkbox" data-category="sports" />⚽ Sports</label>
-            <label class="option"><input type="checkbox" data-category="politics" />🏛 Politics</label>
-            <label class="option"><input type="checkbox" data-category="music" />🎵 Music</label>
-            <label class="option"><input type="checkbox" data-category="news" />📰 News</label>
-            <label class="option"><input type="checkbox" data-category="movies" />🎥 Movies</label>
-            <label class="option"><input type="checkbox" data-category="tech" />💻 Tech</label>
-            <label class="option"><input type="checkbox" data-category="crypto" />🪙 Crypto</label>
-            <label class="option"><input type="checkbox" data-category="kids" />🧸 Kids</label>
+            <label class="option"><input type="checkbox" data-category="games" />ðŸŽ® Games</label>
+            <label class="option"><input type="checkbox" data-category="sports" />âš½ Sports</label>
+            <label class="option"><input type="checkbox" data-category="politics" />ðŸ› Politics</label>
+            <label class="option"><input type="checkbox" data-category="music" />ðŸŽµ Music</label>
+            <label class="option"><input type="checkbox" data-category="news" />ðŸ“° News</label>
+            <label class="option"><input type="checkbox" data-category="movies" />ðŸŽ¥ Movies</label>
+            <label class="option"><input type="checkbox" data-category="tech" />ðŸ’» Tech</label>
+            <label class="option"><input type="checkbox" data-category="crypto" />ðŸª™ Crypto</label>
+            <label class="option"><input type="checkbox" data-category="kids" />ðŸ§¸ Kids</label>
           </div>
         </section>
 
@@ -296,8 +312,8 @@
             Language is estimated from video titles and channel names. Custom keywords are matched against video text; they work alongside category filters.
           </div>
           <div class="options">
-            <label class="option"><input type="checkbox" id="hideRussian" />🇷🇺 Hide Russian</label>
-            <label class="option"><input type="checkbox" id="hideEnglish" />🇬🇧 Hide English</label>
+            <label class="option"><input type="checkbox" id="hideRussian" />ðŸ‡·ðŸ‡º Hide Russian</label>
+            <label class="option"><input type="checkbox" id="hideEnglish" />ðŸ‡¬ðŸ‡§ Hide English</label>
           </div>
           <div class="field">
             <label for="keywords">Words or phrases to hide</label>
@@ -310,34 +326,34 @@
           <h2>Shape your viewing experience</h2>
           <p class="description">Choose what gets removed and how many videos you see across a row.</p>
           <div class="guide-note" data-guide>
-            “Hide watched” removes videos watched past 90%. Picture-in-Picture controls whether YouTube’s PiP button is available. You can adjust any of these later.
+            â€œHide watchedâ€ removes videos watched past 90%. Picture-in-Picture controls whether YouTubeâ€™s PiP button is available. You can adjust any of these later.
           </div>
           <div class="options">
-            <label class="option"><input type="checkbox" id="hideShorts" />🚫 Hide Shorts</label>
-            <label class="option"><input type="checkbox" id="hideWatched" checked />👁 Hide watched videos</label>
-            <label class="option"><input type="checkbox" id="pipEnabled" checked />🪟 Enable Picture-in-Picture</label>
+            <label class="option"><input type="checkbox" id="hideShorts" />ðŸš« Hide Shorts</label>
+            <label class="option"><input type="checkbox" id="hideWatched" checked />ðŸ‘ Hide watched videos</label>
+            <label class="option"><input type="checkbox" id="pipEnabled" checked />ðŸªŸ Enable Picture-in-Picture</label>
           </div>
           <div class="field">
             <label for="videoSize">Video layout</label>
             <select id="videoSize">
-              <option value="default">Default — let YouTube decide</option>
-              <option value="small">Small — 6 videos per row</option>
-              <option value="medium">Medium — 4 videos per row</option>
-              <option value="large">Large — 2 videos per row</option>
-              <option value="cinema">Cinema — 1 wide video per row</option>
+              <option value="default">Default â€” let YouTube decide</option>
+              <option value="small">Small â€” 6 videos per row</option>
+              <option value="medium">Medium â€” 4 videos per row</option>
+              <option value="large">Large â€” 2 videos per row</option>
+              <option value="cinema">Cinema â€” 1 wide video per row</option>
             </select>
           </div>
         </section>
 
         <section class="step" data-step="extras">
           <h2>Ads and performance</h2>
-          <p class="description">Choose whether to use the extension’s ad controls and optional performance optimizations.</p>
+          <p class="description">Choose whether to use the extensionâ€™s ad controls and optional performance optimizations.</p>
           <div class="guide-note" data-guide>
             Ad controls can hide page promotions and handle some video ads. YouTube changes frequently, so ad filtering may not catch every ad. Optimization reduces effects and previews; it can change how YouTube looks.
           </div>
           <div class="group">
             <span class="group-label">Ad filtering</span>
-            <label class="option"><input type="checkbox" id="blockAds" checked />🛡 Enable ad filtering</label>
+            <label class="option"><input type="checkbox" id="blockAds" checked />ðŸ›¡ Enable ad filtering</label>
             <div class="sub-options">
               <label class="option"><input type="checkbox" id="blockAdsVideo" checked />Video ads</label>
               <label class="option"><input type="checkbox" id="blockAdsBanners" checked />Banner promotions</label>
@@ -347,7 +363,7 @@
           </div>
           <div class="group">
             <span class="group-label">Performance mode</span>
-            <label class="option"><input type="checkbox" id="optimize" />⚡ Enable performance mode</label>
+            <label class="option"><input type="checkbox" id="optimize" />âš¡ Enable performance mode</label>
             <div class="sub-options">
               <label class="option"><input type="checkbox" id="optimizeAnimations" checked />Reduce animations</label>
               <label class="option"><input type="checkbox" id="optimizeVideos" checked />Pause previews</label>
@@ -378,7 +394,7 @@
 
         <section class="step" data-step="success">
           <div class="success">
-            <div class="success-icon" aria-hidden="true">✅</div>
+            <div class="success-icon" aria-hidden="true">âœ…</div>
             <h2>Your profile is ready</h2>
             <p id="successMessage">Your settings have been saved. Open YouTube and use the extension icon in your toolbar whenever you want to make changes.</p>
             <button type="button" class="btn primary" id="openYoutube">Open YouTube</button>
@@ -393,8 +409,9 @@
         </div>
       </footer>
     </section>
-    <div class="fine-print">YouTube Feed Filter v<span id="version">…</span> · You can change these settings at any time in the extension popup. · Open source on <a href="https://github.com/Yrashka200/youtube-fliter" target="_blank" rel="noopener">GitHub</a>.</div>
+    <div class="fine-print">YouTube Feed Filter v<span id="version">â€¦</span> Â· You can change these settings at any time in the extension popup.</div>
   </main>
   <script src="welcome.js"></script>
 </body>
 </html>
+

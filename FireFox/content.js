@@ -1,19 +1,19 @@
-const CATEGORY_KEYWORDS = {
-  games:     ["game", "gaming", "gameplay", "let's play", "стрим", "игр", "геймплей", "прохождение", "steam", "ps5", "xbox", "minecraft", "fortnite", "gta", "dota", "cs2", "valorant"],
-  sports:    ["sport", "football", "soccer", "basketball", "nba", "nfl", "ufc", "boxing", "спорт", "футбол", "хоккей", "бокс", "мма", "олимпиад"],
-  politics:  ["politic", "election", "government", "president", "parliament", "политик", "выборы", "правительств", "президент", "дума", "митинг", "война"],
+﻿const CATEGORY_KEYWORDS = {
+  games:     ["game", "gaming", "gameplay", "let's play", "ÑÑ‚Ñ€Ð¸Ð¼", "Ð¸Ð³Ñ€", "Ð³ÐµÐ¹Ð¼Ð¿Ð»ÐµÐ¹", "Ð¿Ñ€Ð¾Ñ…Ð¾Ð¶Ð´ÐµÐ½Ð¸Ðµ", "steam", "ps5", "xbox", "minecraft", "fortnite", "gta", "dota", "cs2", "valorant"],
+  sports:    ["sport", "football", "soccer", "basketball", "nba", "nfl", "ufc", "boxing", "ÑÐ¿Ð¾Ñ€Ñ‚", "Ñ„ÑƒÑ‚Ð±Ð¾Ð»", "Ñ…Ð¾ÐºÐºÐµÐ¹", "Ð±Ð¾ÐºÑ", "Ð¼Ð¼Ð°", "Ð¾Ð»Ð¸Ð¼Ð¿Ð¸Ð°Ð´"],
+  politics:  ["politic", "election", "government", "president", "parliament", "Ð¿Ð¾Ð»Ð¸Ñ‚Ð¸Ðº", "Ð²Ñ‹Ð±Ð¾Ñ€Ñ‹", "Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÐµÐ»ÑŒÑÑ‚Ð²", "Ð¿Ñ€ÐµÐ·Ð¸Ð´ÐµÐ½Ñ‚", "Ð´ÑƒÐ¼Ð°", "Ð¼Ð¸Ñ‚Ð¸Ð½Ð³", "Ð²Ð¾Ð¹Ð½Ð°"],
   music: [
     "music", "song", "album", "official video", "lyrics", "feat.",
-    "музык", "песн", "клип", "альбом", "концерт",
+    "Ð¼ÑƒÐ·Ñ‹Ðº", "Ð¿ÐµÑÐ½", "ÐºÐ»Ð¸Ð¿", "Ð°Ð»ÑŒÐ±Ð¾Ð¼", "ÐºÐ¾Ð½Ñ†ÐµÑ€Ñ‚",
     "nightcore", "slowed", "phonk", "remix", "mix", "instrumental",
     "cover", "pop", "rock", "hip-hop", "rap", "edm", "lofi",
     "beat", "trap", "bass", "chill", "aesthetic", "sped up"
   ],
-  news:      ["news", "breaking", "новост", "срочно", "репортаж"],
-  movies:    ["movie", "trailer", "film", "cinema", "кино", "фильм", "трейлер", "сериал", "netflix"],
-  tech:      ["review", "unboxing", "iphone", "android", "обзор", "распаковка", "технолог"],
-  crypto:    ["crypto", "bitcoin", "blockchain", "nft", "крипт", "биткоин"],
-  kids:      ["kids", "cartoon", "children", "мультик", "для детей"],
+  news:      ["news", "breaking", "Ð½Ð¾Ð²Ð¾ÑÑ‚", "ÑÑ€Ð¾Ñ‡Ð½Ð¾", "Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ð°Ð¶"],
+  movies:    ["movie", "trailer", "film", "cinema", "ÐºÐ¸Ð½Ð¾", "Ñ„Ð¸Ð»ÑŒÐ¼", "Ñ‚Ñ€ÐµÐ¹Ð»ÐµÑ€", "ÑÐµÑ€Ð¸Ð°Ð»", "netflix"],
+  tech:      ["review", "unboxing", "iphone", "android", "Ð¾Ð±Ð·Ð¾Ñ€", "Ñ€Ð°ÑÐ¿Ð°ÐºÐ¾Ð²ÐºÐ°", "Ñ‚ÐµÑ…Ð½Ð¾Ð»Ð¾Ð³"],
+  crypto:    ["crypto", "bitcoin", "blockchain", "nft", "ÐºÑ€Ð¸Ð¿Ñ‚", "Ð±Ð¸Ñ‚ÐºÐ¾Ð¸Ð½"],
+  kids:      ["kids", "cartoon", "children", "Ð¼ÑƒÐ»ÑŒÑ‚Ð¸Ðº", "Ð´Ð»Ñ Ð´ÐµÑ‚ÐµÐ¹"],
   shorts:    ["#shorts", "shorts"]
 };
 
@@ -22,6 +22,9 @@ const DEFAULT_SETTINGS = {
   blockedCategories: [],
   customKeywords: [],
   videoSize: "default",
+  siteFont: "default",
+  textSize: "default",
+  cardStyle: "default",
   pipEnabled: true,
   hideShorts: false,
   hideWatched: true,
@@ -38,7 +41,6 @@ const DEFAULT_SETTINGS = {
   optimizeVideos: true,
   optimizeEffects: true,
   optimizeScan: true,
-  optimizeDom: true,
   activeThemeId: "default"
 };
 
@@ -62,6 +64,9 @@ const FOCUS_BANNER_ID = "yt-filter-focus-banner";
 const VIRTUAL_BUFFER_BOTTOM = 4;
 const VIRTUAL_BUFFER_TOP = 1;
 const VIRTUAL_BATCH_LIMIT = 30;
+const MAX_CUSTOM_CSS_LENGTH = 20000;
+const CUSTOM_CSS_STYLE_ID = "yt-filter-custom-css";
+let customCss = "";
 
 const ITEM_SELECTOR = [
   "ytd-rich-item-renderer",
@@ -81,8 +86,171 @@ const GRID_CONTAINER_SELECTOR = [
   "ytd-rich-grid-renderer #contents",
   "ytd-rich-grid-renderer",
   "ytd-grid-renderer #items",
-  "ytd-item-section-renderer #contents"
+  "ytd-item-section-renderer #contents",
+  "ytd-watch-next-secondary-results-renderer"
 ].join(", ");
+
+const TOPIC_CHIP_SELECTOR = "yt-chip-cloud-chip-renderer";
+const TOPIC_SHAPE_SELECTOR = ".ytChipShapeChip";
+const TOPIC_MENU_ID = "yt-filter-topic-dropdown";
+let topicMenuHost = null;
+let topicMenu = null;
+let topicMenuObserver = null;
+let topicMenuRefreshTimer = null;
+
+function getTopicFilterHost() {
+  const chipCloud = document.querySelector("yt-chip-cloud-renderer");
+  if (chipCloud?.querySelector(TOPIC_CHIP_SELECTOR) || chipCloud?.querySelector(TOPIC_SHAPE_SELECTOR)) {
+    return chipCloud;
+  }
+  const feedFilters = document.querySelector("ytd-feed-filter-chip-bar-renderer");
+  return feedFilters?.querySelector(TOPIC_CHIP_SELECTOR) || feedFilters?.querySelector(TOPIC_SHAPE_SELECTOR)
+    ? feedFilters
+    : null;
+}
+
+function getTopicFilterButtons(host) {
+  const chips = Array.from(host.querySelectorAll(TOPIC_CHIP_SELECTOR));
+  return chips.length ? chips : Array.from(host.querySelectorAll(TOPIC_SHAPE_SELECTOR));
+}
+
+function getTopicLabel(chip) {
+  const label = chip.getAttribute("aria-label") ||
+    chip.getAttribute("title") ||
+    chip.innerText ||
+    chip.textContent ||
+    "";
+  return label.replace(/\s+/g, " ").trim();
+}
+
+function isTopicSelected(chip) {
+  return chip.hasAttribute("selected") ||
+    chip.getAttribute("aria-selected") === "true" ||
+    chip.classList.contains("selected") ||
+    !!chip.querySelector('[selected], [aria-selected="true"], .selected');
+}
+
+function closeTopicMenu() {
+  if (!topicMenu) return;
+  const trigger = topicMenu.querySelector(".yt-filter-topic-trigger");
+  const list = topicMenu.querySelector(".yt-filter-topic-list");
+  trigger.setAttribute("aria-expanded", "false");
+  list.hidden = true;
+}
+
+function clickTopicFilter(chip) {
+  const shadowButton = chip.shadowRoot?.querySelector("button, #chip");
+  const button = chip.matches("button")
+    ? chip
+    : chip.querySelector("button, #chip, .ytChipShapeChip, tp-yt-paper-button") ||
+      shadowButton ||
+      chip;
+  button.click();
+}
+
+function syncTopicMenu() {
+  const host = getTopicFilterHost();
+  const chips = host ? getTopicFilterButtons(host) : [];
+  const options = chips.map(chip => ({ chip, label: getTopicLabel(chip) })).filter(option => option.label);
+
+  if (!host || !options.length || !host.parentElement) {
+    topicMenuObserver?.disconnect();
+    topicMenuObserver = null;
+    topicMenuHost?.classList.remove("yt-filter-topic-source-hidden");
+    topicMenuHost = null;
+    topicMenu?.remove();
+    topicMenu = null;
+    return;
+  }
+
+  if (host !== topicMenuHost || !topicMenu?.isConnected || topicMenu.parentElement !== host.parentElement) {
+    topicMenuObserver?.disconnect();
+    topicMenuHost?.classList.remove("yt-filter-topic-source-hidden");
+    topicMenu?.remove();
+
+    topicMenuHost = host;
+    topicMenu = document.createElement("div");
+    topicMenu.id = TOPIC_MENU_ID;
+    topicMenu.className = "yt-filter-topic-dropdown";
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "yt-filter-topic-trigger";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-label", "Choose a YouTube topic");
+
+    const label = document.createElement("span");
+    label.className = "yt-filter-topic-label";
+    const arrow = document.createElement("span");
+    arrow.className = "yt-filter-topic-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "â–¾";
+    trigger.append(label, arrow);
+
+    const list = document.createElement("div");
+    list.className = "yt-filter-topic-list";
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "YouTube topics");
+    list.hidden = true;
+
+    trigger.addEventListener("click", () => {
+      const open = trigger.getAttribute("aria-expanded") !== "true";
+      trigger.setAttribute("aria-expanded", String(open));
+      list.hidden = !open;
+    });
+    trigger.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeTopicMenu();
+    });
+
+    topicMenu.append(trigger, list);
+    host.parentElement.insertBefore(topicMenu, host);
+    host.classList.add("yt-filter-topic-source-hidden");
+    host.addEventListener("click", scheduleTopicMenuSync, true);
+
+    topicMenuObserver = new MutationObserver(scheduleTopicMenuSync);
+    topicMenuObserver.observe(host, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["selected", "aria-selected", "title", "class"]
+    });
+  }
+
+  const selected = options.find(option => isTopicSelected(option.chip)) || options[0];
+  topicMenu.querySelector(".yt-filter-topic-label").textContent = selected.label;
+  const list = topicMenu.querySelector(".yt-filter-topic-list");
+  const wasOpen = !list.hidden;
+  list.replaceChildren();
+
+  options.forEach(option => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "yt-filter-topic-option";
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", String(isTopicSelected(option.chip)));
+    item.textContent = option.label;
+    item.addEventListener("click", () => {
+      clickTopicFilter(option.chip);
+      closeTopicMenu();
+      setTimeout(syncTopicMenu, 100);
+    });
+    list.appendChild(item);
+  });
+  list.hidden = !wasOpen;
+}
+
+function scheduleTopicMenuSync() {
+  if (topicMenuRefreshTimer) clearTimeout(topicMenuRefreshTimer);
+  topicMenuRefreshTimer = setTimeout(() => {
+    topicMenuRefreshTimer = null;
+    syncTopicMenu();
+  }, 50);
+}
+
+document.addEventListener("click", event => {
+  if (topicMenu && !topicMenu.contains(event.target)) closeTopicMenu();
+});
 
 const PAGE_START_TIME = Date.now();
 const WARMUP_MS = 2000;
@@ -255,7 +423,7 @@ function inWarmup() {
 
 function detectLanguage(text) {
   if (!text) return "unknown";
-  const cyrillic = (text.match(/[а-яё]/gi) || []).length;
+  const cyrillic = (text.match(/[Ð°-ÑÑ‘]/gi) || []).length;
   const latin = (text.match(/[a-z]/gi) || []).length;
   const total = cyrillic + latin;
   if (total === 0) return "unknown";
@@ -263,7 +431,7 @@ function detectLanguage(text) {
   if (cyrRatio > 0.7) return "ru";
   if (cyrRatio < 0.2) return "en";
   const lower = " " + text.toLowerCase() + " ";
-  const ruMarkers = [" и ", " в ", " на ", " с ", " как ", " это ", " что ", " не ", " для ", " по ", " из ", "или", "но "];
+  const ruMarkers = [" Ð¸ ", " Ð² ", " Ð½Ð° ", " Ñ ", " ÐºÐ°Ðº ", " ÑÑ‚Ð¾ ", " Ñ‡Ñ‚Ð¾ ", " Ð½Ðµ ", " Ð´Ð»Ñ ", " Ð¿Ð¾ ", " Ð¸Ð· ", "Ð¸Ð»Ð¸", "Ð½Ð¾ "];
   const enMarkers = [" the ", " and ", " of ", " to ", " in ", " is ", " for ", " you ", " that ", " with ", " this ", " on "];
   let ruScore = ruMarkers.filter(w => lower.includes(w)).length;
   let enScore = enMarkers.filter(w => lower.includes(w)).length;
@@ -296,6 +464,8 @@ function inMiniplayer() {
 function applyEarlyAttributes() {
   const root = document.documentElement;
   if (!root) return;
+  root.setAttribute("data-yt-clean", "1");
+  root.setAttribute("data-yt-modern", "1");
   if (isMiniplayerFrame()) {
     if (settings.enabled && settings.blockAds !== false) {
       root.setAttribute("data-yt-block-ads", "1");
@@ -321,6 +491,23 @@ function applyEarlyAttributes() {
   }
 }
 
+function applyCustomCss() {
+  const root = document.documentElement;
+  if (!root) return;
+
+  let style = document.getElementById(CUSTOM_CSS_STYLE_ID);
+  if (!customCss) {
+    style?.remove();
+    return;
+  }
+  if (!style) {
+    style = document.createElement("style");
+    style.id = CUSTOM_CSS_STYLE_ID;
+    (document.head || root).appendChild(style);
+  }
+  style.textContent = customCss;
+}
+
 if (!isMiniplayerFrame()) {
   applyEarlyAttributes();
 }
@@ -332,6 +519,19 @@ async function loadSettings() {
   } catch (e) {}
 
   syncPictureInPicture();
+  try {
+    const result = await browser.storage.local.get(["youtubeCustomCss"]);
+    const savedCss = result.youtubeCustomCss;
+    if (typeof savedCss === "string" && savedCss.length <= MAX_CUSTOM_CSS_LENGTH) {
+      customCss = savedCss;
+    } else if (savedCss !== undefined) {
+      console.error("Saved custom CSS is invalid or exceeds the size limit.");
+    }
+    applyCustomCss();
+  } catch (error) {
+    console.error("Could not load custom CSS:", error);
+  }
+
   if (isMiniplayerFrame()) {
     applyAdBlockAttr();
     return;
@@ -376,6 +576,17 @@ browser.storage.onChanged.addListener((changes, area) => {
     return;
   }
 
+  if (area === "local" && changes.youtubeCustomCss) {
+    const updatedCss = changes.youtubeCustomCss.newValue;
+    if (typeof updatedCss === "string" && updatedCss.length <= MAX_CUSTOM_CSS_LENGTH) {
+      customCss = updatedCss;
+    } else {
+      customCss = "";
+      if (updatedCss !== undefined) console.error("Updated custom CSS is invalid or exceeds the size limit.");
+    }
+    applyCustomCss();
+  }
+
   if (isMiniplayerFrame()) return;
 
   if (area === "local" && changes.themes) {
@@ -394,6 +605,11 @@ browser.storage.onChanged.addListener((changes, area) => {
 function applyAll() {
   if (isMiniplayerFrame()) return;
   if (!document.documentElement) return;
+  document.documentElement.setAttribute("data-yt-clean", "1");
+  document.documentElement.setAttribute("data-yt-modern", "1");
+  applyCustomCss();
+  applyVisualSettings();
+  scheduleTopicMenuSync();
 
   if (!settings.enabled) {
     applyFakePremiumLogo();
@@ -404,7 +620,6 @@ function applyAll() {
     document.querySelectorAll(`[${PROCESSED_ATTR}]`).forEach(el => {
       el.removeAttribute(PROCESSED_ATTR);
     });
-    restoreAllVirtual();
     document.querySelectorAll(`[${AD_HIDDEN_ATTR}]`).forEach(el => {
       el.style.display = "";
       el.removeAttribute(AD_HIDDEN_ATTR);
@@ -424,6 +639,7 @@ function applyAll() {
     root.removeAttribute("data-yt-bg-dim");
     root.removeAttribute("data-yt-bg-blur");
     root.style.removeProperty("--yt-custom-bg-url");
+    scheduleVirtualizationStart();
     return;
   }
 
@@ -452,6 +668,21 @@ function applySize() {
   } else {
     root.setAttribute("data-yt-size", settings.videoSize);
   }
+}
+
+function applyVisualSettings() {
+  const root = document.documentElement;
+  if (!root) return;
+
+  const attributes = [
+    ["data-yt-font", settings.siteFont],
+    ["data-yt-text-size", settings.textSize],
+    ["data-yt-card-style", settings.cardStyle]
+  ];
+  attributes.forEach(([attribute, value]) => {
+    if (value && value !== "default") root.setAttribute(attribute, value);
+    else root.removeAttribute(attribute);
+  });
 }
 
 function applyFakePremiumLogo() {
@@ -529,7 +760,7 @@ function applyFakePremiumLogo() {
   fakePremiumBadge.setAttribute("aria-hidden", "true");
   const icon = document.createElement("span");
   icon.className = "yt-filter-premium-icon";
-  icon.textContent = "▶";
+  icon.textContent = "â–¶";
   const text = document.createElement("span");
   text.className = "yt-filter-premium-text";
   text.textContent = "Premium";
@@ -597,6 +828,7 @@ function applyOptimization() {
     root.removeAttribute("data-yt-opt-anim");
     root.removeAttribute("data-yt-opt-video");
     root.removeAttribute("data-yt-opt-fx");
+    stopVirtualization();
     return;
   }
 
@@ -605,7 +837,7 @@ function applyOptimization() {
     root.removeAttribute("data-yt-opt-anim");
     root.removeAttribute("data-yt-opt-video");
     root.removeAttribute("data-yt-opt-fx");
-    stopVirtualization();
+    scheduleVirtualizationStart();
     return;
   }
 
@@ -624,8 +856,7 @@ function applyOptimization() {
   if (settings.optimizeEffects) root.setAttribute("data-yt-opt-fx", "1");
   else root.removeAttribute("data-yt-opt-fx");
 
-  if (settings.optimizeDom) scheduleVirtualizationStart();
-  else stopVirtualization();
+  scheduleVirtualizationStart();
 }
 
 function stopPreviewVideos() {
@@ -655,6 +886,8 @@ let virtualObserver = null;
 let virtualRoots = new WeakSet();
 let virtualRootObserver = null;
 let virtualRafPending = false;
+let pendingVirtualItems = new Set();
+let virtualItemsRafPending = false;
 let virtualizationPaused = false;
 let virtualizationStartTimer = null;
 
@@ -674,14 +907,13 @@ function scheduleVirtualizationStart() {
 
   virtualizationStartTimer = setTimeout(() => {
     virtualizationStartTimer = null;
-    if (settings.optimize && settings.optimizeDom && !inMiniplayer()) {
+    if (!inMiniplayer()) {
       startVirtualization();
     }
   }, wait);
 }
 
 function startVirtualization() {
-  if (!settings.optimize || !settings.optimizeDom) return;
   if (virtualObserver) return;
   if (!isViewportUsable()) return;
   if (!document.body) return;
@@ -721,27 +953,14 @@ function installRootObserver() {
   if (!document.body) return;
 
   virtualRootObserver = new MutationObserver((mutations) => {
-    if (!settings.optimize || !settings.optimizeDom) return;
+    if (inMiniplayer() || !virtualObserver) return;
     if (!isViewportUsable()) return;
     if (inWarmup()) return;
-    if (inMiniplayer()) return;
-    let touched = false;
     for (const m of mutations) {
       for (const node of m.addedNodes) {
         if (!(node instanceof HTMLElement)) continue;
-        if (node.matches?.(ITEM_SELECTOR) || node.querySelector?.(ITEM_SELECTOR)) {
-          touched = true;
-          break;
-        }
+        queueVirtualItems(node);
       }
-      if (touched) break;
-    }
-    if (touched && !virtualRafPending) {
-      virtualRafPending = true;
-      requestAnimationFrame(() => {
-        virtualRafPending = false;
-        scanVirtualRoots();
-      });
     }
   });
 
@@ -752,8 +971,23 @@ function installRootObserver() {
   }
 }
 
+function queueVirtualItems(node) {
+  if (!(node instanceof HTMLElement)) return;
+  if (node.matches(ITEM_SELECTOR)) pendingVirtualItems.add(node);
+  node.querySelectorAll(ITEM_SELECTOR).forEach(item => pendingVirtualItems.add(item));
+  if (virtualItemsRafPending || pendingVirtualItems.size === 0) return;
+
+  virtualItemsRafPending = true;
+  requestAnimationFrame(() => {
+    virtualItemsRafPending = false;
+    const items = Array.from(pendingVirtualItems);
+    pendingVirtualItems.clear();
+    items.forEach(observeVirtual);
+  });
+}
+
 function scanVirtualRoots() {
-  if (!settings.optimize || !settings.optimizeDom || !virtualObserver) return;
+  if (!virtualObserver) return;
   if (!isViewportUsable()) return;
   if (inMiniplayer()) return;
 
@@ -778,7 +1012,7 @@ function observeVirtual(el) {
 }
 
 function onVirtualIntersect(entries) {
-  if (!settings.optimize || !settings.optimizeDom) return;
+  if (inMiniplayer()) return;
   if (!isViewportUsable()) return;
   if (virtualizationPaused) return;
   if (inMiniplayer()) return;
@@ -899,7 +1133,7 @@ function restoreAllVirtual() {
 
 document.addEventListener("visibilitychange", () => {
   if (isMiniplayerFrame()) return;
-  if (!settings.optimize || !settings.optimizeDom) return;
+  if (inMiniplayer()) return;
 
   if (document.hidden) {
     virtualizationPaused = true;
@@ -909,7 +1143,7 @@ document.addEventListener("visibilitychange", () => {
     setTimeout(() => {
       if (isMiniplayerFrame() || inMiniplayer()) return;
       virtualizationPaused = false;
-      if (settings.optimize && settings.optimizeDom && !virtualObserver) {
+      if (!virtualObserver) {
         startVirtualization();
       } else {
         scanVirtualRoots();
@@ -920,13 +1154,13 @@ document.addEventListener("visibilitychange", () => {
 
 window.addEventListener("blur", () => {
   if (isMiniplayerFrame()) return;
-  if (!settings.optimize || !settings.optimizeDom) return;
+  if (inMiniplayer()) return;
   virtualizationPaused = true;
 });
 
 window.addEventListener("focus", () => {
   if (isMiniplayerFrame()) return;
-  if (!settings.optimize || !settings.optimizeDom) return;
+  if (inMiniplayer()) return;
   setTimeout(() => {
     if (inMiniplayer()) return;
     virtualizationPaused = false;
@@ -936,7 +1170,7 @@ window.addEventListener("focus", () => {
 
 window.addEventListener("resize", () => {
   if (isMiniplayerFrame()) return;
-  if (!settings.optimize || !settings.optimizeDom) return;
+  if (inMiniplayer()) return;
   if (!isViewportUsable()) return;
   if (inMiniplayer()) return;
   restoreAllVirtual();
@@ -1051,7 +1285,7 @@ function processItem(item) {
     item.removeAttribute(HIDDEN_ATTR);
   }
 
-  if (settings.optimize && settings.optimizeDom && virtualObserver && !inMiniplayer()) {
+  if (virtualObserver && !inMiniplayer()) {
     observeVirtual(item);
   }
 }
@@ -1115,7 +1349,7 @@ function scanAndFilter() {
     });
   }
 
-  if (settings.optimize && settings.optimizeDom && virtualObserver && !inMiniplayer()) {
+  if (virtualObserver && !inMiniplayer()) {
     scanVirtualRoots();
   }
 }
@@ -1138,16 +1372,22 @@ function scheduleProcess(el) {
 }
 
 const observer = new MutationObserver((mutations) => {
-  if (!settings.enabled) return;
-  if (inWarmup()) return;
   if (isMiniplayerFrame()) return;
 
   let sidebarTouched = false;
   let newVideos = false;
+  let topicFiltersTouched = false;
 
   for (const m of mutations) {
     for (const node of m.addedNodes) {
       if (!(node instanceof HTMLElement)) continue;
+
+      if (node.matches?.("yt-chip-cloud-renderer, ytd-feed-filter-chip-bar-renderer") ||
+          node.querySelector?.("yt-chip-cloud-renderer, ytd-feed-filter-chip-bar-renderer")) {
+        topicFiltersTouched = true;
+      }
+
+      if (inWarmup() || !settings.enabled) continue;
 
       if (settings.optimize && settings.optimizeVideos) {
         if (node.matches?.("video") || node.querySelector?.("video")) {
@@ -1182,6 +1422,8 @@ const observer = new MutationObserver((mutations) => {
     setTimeout(processByLinks, 300);
     setTimeout(processByLinks, 800);
   }
+
+  if (topicFiltersTouched) scheduleTopicMenuSync();
 });
 
 function startObserver() {
@@ -1210,6 +1452,9 @@ function bootstrapObserver() {
 }
 
 bootstrapObserver();
+scheduleTopicMenuSync();
+window.addEventListener("yt-navigate-finish", scheduleTopicMenuSync);
+window.addEventListener("yt-page-data-updated", scheduleTopicMenuSync);
 
 let scrollThrottle = null;
 window.addEventListener("scroll", () => {
@@ -1442,7 +1687,6 @@ function handleMiniplayerState() {
   } else {
     clearTimeout(miniplayerCooldown);
     miniplayerCooldown = setTimeout(() => {
-      if (!settings.optimize) return;
       virtualizationPaused = false;
       applyAll();
     }, 1200);
@@ -1538,7 +1782,7 @@ function renderFocusBanner() {
       user-select: none;
     `;
     banner.innerHTML = `
-      <span style="font-size:14px;">🎯</span>
+      <span style="font-size:14px;">ðŸŽ¯</span>
       <span style="color:#fff;">Focus</span>
       <span data-focus-time style="font-variant-numeric: tabular-nums; color:#fff; letter-spacing:0.5px;">--:--</span>
     `;
