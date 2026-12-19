@@ -162,21 +162,21 @@ For example:
 
 ```text
 Work
- â”œâ”€â”€ Hide gaming
- â”œâ”€â”€ Hide Shorts
- â”œâ”€â”€ Hide watched videos
- â””â”€â”€ Enable performance optimization
+ ├── Hide gaming
+ ├── Hide Shorts
+ ├── Hide watched videos
+ └── Enable performance optimization
 
 Personal
- â”œâ”€â”€ Allow gaming
- â”œâ”€â”€ Hide politics
- â”œâ”€â”€ Hide watched videos
- â””â”€â”€ Standard video size
+ ├── Allow gaming
+ ├── Hide politics
+ ├── Hide watched videos
+ └── Standard video size
 
 Minimal
- â”œâ”€â”€ Hide Shorts
- â”œâ”€â”€ Hide advertisements
- â””â”€â”€ Default content filtering
+ ├── Hide Shorts
+ ├── Hide advertisements
+ └── Default content filtering
 ```
 
 A profile can be selected directly from the extension interface.
@@ -212,54 +212,54 @@ The extension is built around Chrome's **Manifest V3** architecture.
 At a high level, the application consists of four main layers:
 
 ```text
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚         YouTube Page         â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-               â”‚
-               â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚        content.js            â”‚
-â”‚                              â”‚
-â”‚  â€¢ Detect video elements     â”‚
-â”‚  â€¢ Analyze content           â”‚
-â”‚  â€¢ Apply filters             â”‚
-â”‚  â€¢ Hide unwanted elements    â”‚
-â”‚  â€¢ Apply UI optimizations    â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-               â”‚
-               â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚         Browser Storage      â”‚
-â”‚                              â”‚
-â”‚  â€¢ Settings                  â”‚
-â”‚  â€¢ Profiles                  â”‚
-â”‚  â€¢ Filtering rules           â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-               â–²
-               â”‚
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚          popup.html          â”‚
-â”‚          popup.js            â”‚
-â”‚                              â”‚
-â”‚  User configuration UI       â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌──────────────────────────────┐
+│         YouTube Page         │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│        content.js            │
+│                              │
+│  • Detect video elements     │
+│  • Analyze content           │
+│  • Apply filters             │
+│  • Hide unwanted elements    │
+│  • Apply UI optimizations    │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│         Browser Storage      │
+│                              │
+│  • Settings                  │
+│  • Profiles                  │
+│  • Filtering rules           │
+└──────────────┬───────────────┘
+               ▲
+               │
+┌──────────────┴───────────────┐
+│          popup.html          │
+│          popup.js            │
+│                              │
+│  User configuration UI       │
+└──────────────────────────────┘
 
                +
                
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚       background.js          â”‚
-â”‚                              â”‚
-â”‚  Background extension logic  â”‚
-â”‚  and browser events          â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌──────────────────────────────┐
+│       background.js          │
+│                              │
+│  Background extension logic  │
+│  and browser events          │
+└──────────────────────────────┘
 
                +
 
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚   declarativeNetRequest      â”‚
-â”‚                              â”‚
-â”‚   Network-level ad rules     â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌──────────────────────────────┐
+│   declarativeNetRequest      │
+│                              │
+│   Network-level ad rules     │
+└──────────────────────────────┘
 ```
 
 The extension injects `content.js` and `styles.css` into YouTube pages and uses a background service worker for extension-level background operations.
@@ -339,36 +339,36 @@ A typical configuration workflow is:
 
 ```text
 Open Extension
-      â”‚
-      â–¼
+      │
+      ▼
 Select Profile
-      â”‚
-      â–¼
+      │
+      ▼
 Configure Filters
-      â”‚
-      â”œâ”€â”€ Categories
-      â”œâ”€â”€ Keywords
-      â”œâ”€â”€ Language
-      â”œâ”€â”€ Shorts
-      â””â”€â”€ Watched Videos
-      â”‚
-      â–¼
+      │
+      ├── Categories
+      ├── Keywords
+      ├── Language
+      ├── Shorts
+      └── Watched Videos
+      │
+      ▼
 Configure Display
-      â”‚
-      â””â”€â”€ Video Size
-      â”‚
-      â–¼
+      │
+      └── Video Size
+      │
+      ▼
 Configure Ads
-      â”‚
-      â”œâ”€â”€ Video Ads
-      â”œâ”€â”€ Banners
-      â”œâ”€â”€ Popups
-      â””â”€â”€ Network Rules
-      â”‚
-      â–¼
+      │
+      ├── Video Ads
+      ├── Banners
+      ├── Popups
+      └── Network Rules
+      │
+      ▼
 Configure Optimization
-      â”‚
-      â””â”€â”€ Performance Options
+      │
+      └── Performance Options
 ```
 
 ---
@@ -377,24 +377,24 @@ Configure Optimization
 
 ```text
 youtube-fliter/
-â”‚
-â”œâ”€â”€ manifest.json
-â”‚
-â”œâ”€â”€ background.js
-â”‚
-â”œâ”€â”€ content.js
-â”‚
-â”œâ”€â”€ popup.html
-â”œâ”€â”€ popup.js
-â”œâ”€â”€ styles.css
-â”‚
-â”œâ”€â”€ updater.js
-â”‚
-â”œâ”€â”€ welcome.html
-â”œâ”€â”€ welcome.js
-â”‚
-â”œâ”€â”€ LICENSE
-â””â”€â”€ README.md
+│
+├── manifest.json
+│
+├── background.js
+│
+├── content.js
+│
+├── popup.html
+├── popup.js
+├── styles.css
+│
+├── updater.js
+│
+├── welcome.html
+├── welcome.js
+│
+├── LICENSE
+└── README.md
 ```
 
 ### `manifest.json`

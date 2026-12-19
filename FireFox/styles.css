@@ -214,7 +214,7 @@ html[data-yt-custom-bg="1"] ytd-app {
   background-color: transparent !important;
 }
 
-/* Ð—Ð°Ñ‚ÐµÐ¼Ð½ÐµÐ½Ð¸Ðµ */
+/* Затемнение */
 html[data-yt-custom-bg="1"][data-yt-bg-dim="1"] body::before {
   content: "";
   position: fixed;
@@ -230,7 +230,7 @@ html[data-yt-custom-bg="1"][data-yt-bg-blur="1"] body::before {
   -webkit-backdrop-filter: blur(10px);
 }
 
-/* ÐžÑÐ½Ð¾Ð²Ð½Ñ‹Ðµ ÐºÐ¾Ð½Ñ‚ÐµÐ¹Ð½ÐµÑ€Ñ‹ â€” Ð¿Ñ€Ð¾Ð·Ñ€Ð°Ñ‡Ð½Ñ‹Ðµ */
+/* Основные контейнеры — прозрачные */
 html[data-yt-custom-bg="1"] ytd-rich-grid-renderer,
 html[data-yt-custom-bg="1"] ytd-watch-flexy,
 html[data-yt-custom-bg="1"] #content,
@@ -239,7 +239,7 @@ html[data-yt-custom-bg="1"] ytd-browse {
   background: transparent !important;
 }
 
-/* ÐšÐ°Ñ€Ñ‚Ð¾Ñ‡ÐºÐ¸ Ð²Ð¸Ð´ÐµÐ¾ */
+/* Карточки видео */
 html[data-yt-custom-bg="1"] ytd-rich-item-renderer,
 html[data-yt-custom-bg="1"] ytd-video-renderer,
 html[data-yt-custom-bg="1"] ytd-compact-video-renderer,
@@ -249,7 +249,7 @@ html[data-yt-custom-bg="1"] yt-lockup-view-model {
   padding: 6px;
 }
 
-/* ===== Ð’ÐµÑ€Ñ…Ð½ÑÑ ÑˆÐ°Ð¿ÐºÐ° ===== */
+/* ===== Верхняя шапка ===== */
 html[data-yt-custom-bg="1"] #masthead-container,
 html[data-yt-custom-bg="1"] ytd-masthead,
 html[data-yt-custom-bg="1"] #masthead {
@@ -263,7 +263,7 @@ html[data-yt-custom-bg="1"] #masthead-container #background {
   background: transparent !important;
 }
 
-/* ÐŸÐ¾Ð¸ÑÐº */
+/* Поиск */
 html[data-yt-custom-bg="1"] ytd-searchbox #container,
 html[data-yt-custom-bg="1"] ytd-searchbox form,
 html[data-yt-custom-bg="1"] .ytd-searchbox {
@@ -283,7 +283,7 @@ html[data-yt-custom-bg="1"] button#search-icon-legacy {
   border-color: rgba(255, 255, 255, 0.12) !important;
 }
 
-/* ===== Ð‘Ð¾ÐºÐ¾Ð²Ð°Ñ Ð¿Ð°Ð½ÐµÐ»ÑŒ (Ð³Ð°Ð¹Ð´) ===== */
+/* ===== Боковая панель (гайд) ===== */
 html[data-yt-custom-bg="1"] ytd-mini-guide-renderer,
 html[data-yt-custom-bg="1"] #mini-guide,
 html[data-yt-custom-bg="1"] tp-yt-app-drawer#guide,
@@ -332,13 +332,13 @@ html[data-yt-custom-bg="1"] ytd-guide-entry-renderer yt-formatted-string {
   color: #fff !important;
 }
 
-/* ===== Ð¡Ð°Ð¹Ð´Ð±Ð°Ñ€ Ð½Ð° ÑÑ‚Ñ€Ð°Ð½Ð¸Ñ†Ðµ Ð¿Ñ€Ð¾ÑÐ¼Ð¾Ñ‚Ñ€Ð° ===== */
+/* ===== Сайдбар на странице просмотра ===== */
 html[data-yt-custom-bg="1"] #secondary,
 html[data-yt-custom-bg="1"] ytd-watch-next-secondary-results-renderer {
   background: transparent !important;
 }
 
-/* ===== ÐšÐ¾Ð¼Ð¼ÐµÐ½Ñ‚Ð°Ñ€Ð¸Ð¸ ===== */
+/* ===== Комментарии ===== */
 html[data-yt-custom-bg="1"] ytd-comments,
 html[data-yt-custom-bg="1"] #comments {
   background: rgba(15, 15, 15, 0.6) !important;
@@ -346,7 +346,7 @@ html[data-yt-custom-bg="1"] #comments {
   padding: 8px;
 }
 
-/* ===== Ð§Ð¸Ð¿ÑÑ‹ (Ñ„Ð¸Ð»ÑŒÑ‚Ñ€Ñ‹ ÑÐ²ÐµÑ€Ñ…Ñƒ Ð³Ð»Ð°Ð²Ð½Ð¾Ð¹) ===== */
+/* ===== Чипсы (фильтры сверху главной) ===== */
 html[data-yt-custom-bg="1"] ytd-feed-filter-chip-bar-renderer,
 html[data-yt-custom-bg="1"] #chips-wrapper,
 html[data-yt-custom-bg="1"] yt-chip-cloud-renderer {
@@ -366,7 +366,7 @@ html[data-yt-custom-bg="1"] .ytChipShapeChip.selected {
   color: #000 !important;
 }
 
-/* Ð¡ÐºÑ€Ð¾Ð»Ð»Ð±Ð°Ñ€ */
+/* Скроллбар */
 html[data-yt-custom-bg="1"] ::-webkit-scrollbar-track {
   background: transparent !important;
 }

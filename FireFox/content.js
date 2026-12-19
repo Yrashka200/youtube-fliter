@@ -1,19 +1,19 @@
 ﻿const CATEGORY_KEYWORDS = {
-  games:     ["game", "gaming", "gameplay", "let's play", "ÑÑ‚Ñ€Ð¸Ð¼", "Ð¸Ð³Ñ€", "Ð³ÐµÐ¹Ð¼Ð¿Ð»ÐµÐ¹", "Ð¿Ñ€Ð¾Ñ…Ð¾Ð¶Ð´ÐµÐ½Ð¸Ðµ", "steam", "ps5", "xbox", "minecraft", "fortnite", "gta", "dota", "cs2", "valorant"],
-  sports:    ["sport", "football", "soccer", "basketball", "nba", "nfl", "ufc", "boxing", "ÑÐ¿Ð¾Ñ€Ñ‚", "Ñ„ÑƒÑ‚Ð±Ð¾Ð»", "Ñ…Ð¾ÐºÐºÐµÐ¹", "Ð±Ð¾ÐºÑ", "Ð¼Ð¼Ð°", "Ð¾Ð»Ð¸Ð¼Ð¿Ð¸Ð°Ð´"],
-  politics:  ["politic", "election", "government", "president", "parliament", "Ð¿Ð¾Ð»Ð¸Ñ‚Ð¸Ðº", "Ð²Ñ‹Ð±Ð¾Ñ€Ñ‹", "Ð¿Ñ€Ð°Ð²Ð¸Ñ‚ÐµÐ»ÑŒÑÑ‚Ð²", "Ð¿Ñ€ÐµÐ·Ð¸Ð´ÐµÐ½Ñ‚", "Ð´ÑƒÐ¼Ð°", "Ð¼Ð¸Ñ‚Ð¸Ð½Ð³", "Ð²Ð¾Ð¹Ð½Ð°"],
+  games:     ["game", "gaming", "gameplay", "let's play", "стрим", "игр", "геймплей", "прохождение", "steam", "ps5", "xbox", "minecraft", "fortnite", "gta", "dota", "cs2", "valorant"],
+  sports:    ["sport", "football", "soccer", "basketball", "nba", "nfl", "ufc", "boxing", "спорт", "футбол", "хоккей", "бокс", "мма", "олимпиад"],
+  politics:  ["politic", "election", "government", "president", "parliament", "политик", "выборы", "правительств", "президент", "дума", "митинг", "война"],
   music: [
     "music", "song", "album", "official video", "lyrics", "feat.",
-    "Ð¼ÑƒÐ·Ñ‹Ðº", "Ð¿ÐµÑÐ½", "ÐºÐ»Ð¸Ð¿", "Ð°Ð»ÑŒÐ±Ð¾Ð¼", "ÐºÐ¾Ð½Ñ†ÐµÑ€Ñ‚",
+    "музык", "песн", "клип", "альбом", "концерт",
     "nightcore", "slowed", "phonk", "remix", "mix", "instrumental",
     "cover", "pop", "rock", "hip-hop", "rap", "edm", "lofi",
     "beat", "trap", "bass", "chill", "aesthetic", "sped up"
   ],
-  news:      ["news", "breaking", "Ð½Ð¾Ð²Ð¾ÑÑ‚", "ÑÑ€Ð¾Ñ‡Ð½Ð¾", "Ñ€ÐµÐ¿Ð¾Ñ€Ñ‚Ð°Ð¶"],
-  movies:    ["movie", "trailer", "film", "cinema", "ÐºÐ¸Ð½Ð¾", "Ñ„Ð¸Ð»ÑŒÐ¼", "Ñ‚Ñ€ÐµÐ¹Ð»ÐµÑ€", "ÑÐµÑ€Ð¸Ð°Ð»", "netflix"],
-  tech:      ["review", "unboxing", "iphone", "android", "Ð¾Ð±Ð·Ð¾Ñ€", "Ñ€Ð°ÑÐ¿Ð°ÐºÐ¾Ð²ÐºÐ°", "Ñ‚ÐµÑ…Ð½Ð¾Ð»Ð¾Ð³"],
-  crypto:    ["crypto", "bitcoin", "blockchain", "nft", "ÐºÑ€Ð¸Ð¿Ñ‚", "Ð±Ð¸Ñ‚ÐºÐ¾Ð¸Ð½"],
-  kids:      ["kids", "cartoon", "children", "Ð¼ÑƒÐ»ÑŒÑ‚Ð¸Ðº", "Ð´Ð»Ñ Ð´ÐµÑ‚ÐµÐ¹"],
+  news:      ["news", "breaking", "новост", "срочно", "репортаж"],
+  movies:    ["movie", "trailer", "film", "cinema", "кино", "фильм", "трейлер", "сериал", "netflix"],
+  tech:      ["review", "unboxing", "iphone", "android", "обзор", "распаковка", "технолог"],
+  crypto:    ["crypto", "bitcoin", "blockchain", "nft", "крипт", "биткоин"],
+  kids:      ["kids", "cartoon", "children", "мультик", "для детей"],
   shorts:    ["#shorts", "shorts"]
 };
 
@@ -185,7 +185,7 @@ function syncTopicMenu() {
     const arrow = document.createElement("span");
     arrow.className = "yt-filter-topic-arrow";
     arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "â–¾";
+    arrow.textContent = "▾";
     trigger.append(label, arrow);
 
     const list = document.createElement("div");
@@ -423,7 +423,7 @@ function inWarmup() {
 
 function detectLanguage(text) {
   if (!text) return "unknown";
-  const cyrillic = (text.match(/[Ð°-ÑÑ‘]/gi) || []).length;
+  const cyrillic = (text.match(/[а-яё]/gi) || []).length;
   const latin = (text.match(/[a-z]/gi) || []).length;
   const total = cyrillic + latin;
   if (total === 0) return "unknown";
@@ -431,7 +431,7 @@ function detectLanguage(text) {
   if (cyrRatio > 0.7) return "ru";
   if (cyrRatio < 0.2) return "en";
   const lower = " " + text.toLowerCase() + " ";
-  const ruMarkers = [" Ð¸ ", " Ð² ", " Ð½Ð° ", " Ñ ", " ÐºÐ°Ðº ", " ÑÑ‚Ð¾ ", " Ñ‡Ñ‚Ð¾ ", " Ð½Ðµ ", " Ð´Ð»Ñ ", " Ð¿Ð¾ ", " Ð¸Ð· ", "Ð¸Ð»Ð¸", "Ð½Ð¾ "];
+  const ruMarkers = [" и ", " в ", " на ", " с ", " как ", " это ", " что ", " не ", " для ", " по ", " из ", "или", "но "];
   const enMarkers = [" the ", " and ", " of ", " to ", " in ", " is ", " for ", " you ", " that ", " with ", " this ", " on "];
   let ruScore = ruMarkers.filter(w => lower.includes(w)).length;
   let enScore = enMarkers.filter(w => lower.includes(w)).length;
@@ -760,7 +760,7 @@ function applyFakePremiumLogo() {
   fakePremiumBadge.setAttribute("aria-hidden", "true");
   const icon = document.createElement("span");
   icon.className = "yt-filter-premium-icon";
-  icon.textContent = "â–¶";
+  icon.textContent = "▶";
   const text = document.createElement("span");
   text.className = "yt-filter-premium-text";
   text.textContent = "Premium";
@@ -1782,7 +1782,7 @@ function renderFocusBanner() {
       user-select: none;
     `;
     banner.innerHTML = `
-      <span style="font-size:14px;">ðŸŽ¯</span>
+      <span style="font-size:14px;">🎯</span>
       <span style="color:#fff;">Focus</span>
       <span data-focus-time style="font-variant-numeric: tabular-nums; color:#fff; letter-spacing:0.5px;">--:--</span>
     `;

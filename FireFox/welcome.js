@@ -136,24 +136,21 @@ function renderSummary() {
     cinema: "Cinema"
   };
 
-  document.getElementById("summary").innerHTML =
-    `<strong>Topics to hide:</strong> ${escapeHtml(categories)}<br>` +
-    `<strong>Languages:</strong> ${escapeHtml(languages)}<br>` +
-    `<strong>Custom words:</strong> ${escapeHtml(keywords)}<br>` +
-    `<strong>Shorts:</strong> ${settings.hideShorts ? "Hidden" : "Shown"} Â· ` +
-    `<strong>Watched videos:</strong> ${settings.hideWatched ? "Hidden" : "Shown"}<br>` +
-    `<strong>Layout:</strong> ${escapeHtml(sizeLabels[settings.videoSize])} Â· ` +
-    `<strong>Ad filtering:</strong> ${settings.blockAds ? "On" : "Off"} Â· ` +
-    `<strong>Performance mode:</strong> ${settings.optimize ? "On" : "Off"}`;
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+  const summary = document.getElementById("summary");
+  const rows = [
+    ["Topics to hide:", categories],
+    ["Languages:", languages],
+    ["Custom words:", keywords],
+    ["Shorts:", `${settings.hideShorts ? "Hidden" : "Shown"} · Watched videos: ${settings.hideWatched ? "Hidden" : "Shown"}`],
+    ["Layout:", `${sizeLabels[settings.videoSize]} · Ad filtering: ${settings.blockAds ? "On" : "Off"} · Performance mode: ${settings.optimize ? "On" : "Off"}`]
+  ];
+  summary.replaceChildren();
+  rows.forEach(([label, value], index) => {
+    const strong = document.createElement("strong");
+    strong.textContent = label;
+    summary.append(strong, document.createTextNode(` ${value}`));
+    if (index < rows.length - 1) summary.appendChild(document.createElement("br"));
+  });
 }
 
 function makeProfileId() {
@@ -251,7 +248,7 @@ function importConfigFile(file) {
             profiles.push({
               id,
               name,
-              icon: String(source.icon || "â­").replace(/[<>&]/g, "").slice(0, 8) || "â­",
+              icon: String(source.icon || "⭐").replace(/[<>&]/g, "").slice(0, 8) || "⭐",
               settings: sourceSettings
             });
             if (!firstImportedId) firstImportedId = id;
@@ -274,7 +271,7 @@ function importConfigFile(file) {
           if (!importedProfiles.length && settings) {
             const id = makeProfileId();
             const name = "Imported config";
-            profiles.push({ id, name, icon: "â­", settings });
+            profiles.push({ id, name, icon: "⭐", settings });
             activeImportedId = id;
           }
 
@@ -357,7 +354,7 @@ function saveProfile() {
     const profile = {
       id: makeProfileId(),
       name: uniqueName,
-      icon: "â­",
+      icon: "⭐",
       settings: profileSettings
     };
     profiles.push(profile);
@@ -383,9 +380,9 @@ function saveProfile() {
 
       saving = false;
       document.getElementById("successMessage").textContent =
-        `â€œ${uniqueName}â€ is now your active profile. Your previous profiles are still available in the extension popup.`;
+        `“${uniqueName}” is now your active profile. Your previous profiles are still available in the extension popup.`;
       document.getElementById("eyebrow").textContent = "Setup complete";
-      document.getElementById("pageTitle").textContent = "Youâ€™re ready to go";
+      document.getElementById("pageTitle").textContent = "You’re ready to go";
       document.getElementById("pageLead").textContent = "Your YouTube experience is set up just the way you like it.";
       showStep("success");
     });
@@ -397,7 +394,7 @@ function showSaveError(message) {
   nextBtn.disabled = false;
   backBtn.disabled = false;
   document.getElementById("saveError").textContent =
-    `We couldnâ€™t save your profile: ${message}. Please try again.`;
+    `We couldn’t save your profile: ${message}. Please try again.`;
 }
 
 document.getElementById("newUser").addEventListener("click", () => startSetup(true));

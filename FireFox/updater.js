@@ -52,22 +52,6 @@ function parseChangelog(md) {
   return entries.map(e => ({ ...e, body: e.body.trim() }));
 }
 
-function mdToHtml(md) {
-  if (!md) return "";
-  return md
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/^###\s+(.+)$/gm, "<h5>$1</h5>")
-    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-    .replace(/\*(.+?)\*/g, "<i>$1</i>")
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/^\s*[-*]\s+(.+)$/gm, "<li>$1</li>")
-    .replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, "<ul>$1</ul>")
-    .replace(/\n{2,}/g, "<br>")
-    .replace(/\n/g, "");
-}
-
 async function fetchRemoteManifest() {
   const res = await fetch(MANIFEST_URL + "?t=" + Date.now(), { cache: "no-store" });
   if (!res.ok) throw new Error("Manifest fetch failed: " + res.status);
@@ -113,19 +97,7 @@ async function checkForUpdates() {
       ? entries.slice(0, Math.max(localIdx, 0) + 1).filter(e => isNewerVersion(e.version, localVersion) || e.version === remoteVersion)
       : entries.slice(0, 3);
 
-    const changelogHtml = visibleEntries.length
-      ? visibleEntries.map(e => `
-          <div class="changelog-entry">
-            <div class="changelog-head">
-              <span class="changelog-ver">v${e.version}</span>
-              ${e.date ? `<span class="changelog-date">${e.date}</span>` : ""}
-            </div>
-            <div class="changelog-body">${mdToHtml(e.body)}</div>
-          </div>
-        `).join("")
-      : `<div class="changelog-empty">No changelog available.</div>`;
-
-    // Ð—Ð°Ð³Ñ€ÑƒÐ¶Ð°ÐµÐ¼ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ Ñ GitHub, Ñ fallback Ð½Ð° Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ñ‹Ð¹ Ñ„Ð°Ð¹Ð»
+    // Загружаем уведомления с GitHub, с fallback на локальный файл
     let notifications = [];
     try {
       notifications = await fetchRemoteNotifications();
@@ -140,7 +112,6 @@ async function checkForUpdates() {
       remoteVersion,
       hasUpdate,
       downloadUrl: null,
-      changelogHtml,
       changelogEntries: visibleEntries,
       allChangelogEntries: entries,
       notifications,
@@ -158,7 +129,7 @@ async function checkForUpdates() {
 
     return state;
   } catch (err) {
-    // Ð”Ð°Ð¶Ðµ Ð¿Ñ€Ð¸ Ð¾ÑˆÐ¸Ð±ÐºÐµ Ð¾Ð±Ð½Ð¾Ð²Ð»ÐµÐ½Ð¸Ñ Ð¿Ñ€Ð¾Ð±ÑƒÐµÐ¼ Ð¾Ñ‚Ð´Ð°Ñ‚ÑŒ Ð»Ð¾ÐºÐ°Ð»ÑŒÐ½Ñ‹Ðµ ÑƒÐ²ÐµÐ´Ð¾Ð¼Ð»ÐµÐ½Ð¸Ñ
+    // Даже при ошибке обновления пробуем отдать локальные уведомления
     const localNotifications = await fetchLocalNotifications();
 
     const state = {
@@ -167,7 +138,6 @@ async function checkForUpdates() {
       remoteVersion: null,
       hasUpdate: false,
       downloadUrl: null,
-      changelogHtml: `<div class="changelog-empty">âš  ${err.message}</div>`,
       changelogEntries: [],
       allChangelogEntries: [],
       changelogError: err.message,

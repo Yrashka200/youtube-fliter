@@ -1,6 +1,6 @@
 ﻿# Changelog
 
-## [1.6.1]
+## [1.6.2]
 
 ### Added
 - Firefox-specific What's New page shown after extension updates
@@ -30,7 +30,7 @@
 ## [1.5.0] - 2026-10-07
 ## Changes:
 - Added Focus mode (setup time for block some content. Available modes: 15 minutes, 30 minutes, 1 hour, or a custom option.)
-- Added The ability to replace the classic YouTube background with your own (Current path: ðŸŽ¨ Look/ðŸŽ¨Themes)
+- Added The ability to replace the classic YouTube background with your own (Current path: 🎨 Look/🎨Themes)
 
 
 ## [1.4.0] - 2026-09-29
@@ -55,7 +55,7 @@
 ## [1.3.0] - 2026-09-22
 
 ### Added
-- Profiles â€” save multiple sets of settings and switch between them in one click, so you can focus on different topics (e.g. "Only Tech", "Only Music") without reconfiguring everything each time
+- Profiles — save multiple sets of settings and switch between them in one click, so you can focus on different topics (e.g. "Only Tech", "Only Music") without reconfiguring everything each time
 - Filtering now also works on the video watch page sidebar, not just on the homepage
 
 ### Changed

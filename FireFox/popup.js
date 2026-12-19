@@ -28,23 +28,23 @@ const MAX_CUSTOM_CSS_LENGTH = 20000;
 
 const PRESETS = {
   work: {
-    icon: "ðŸ’¼", name: "Work",
+    icon: "💼", name: "Work",
     settings: { ...DEFAULT_SETTINGS, blockedCategories: ["music","games","movies","kids","sports"], hideShorts: true, hideWatched: true }
   },
   relax: {
-    icon: "ðŸŒ´", name: "Relax",
+    icon: "🌴", name: "Relax",
     settings: { ...DEFAULT_SETTINGS, blockedCategories: ["work","politics","news"], hideShorts: false, hideWatched: true }
   },
   kids: {
-    icon: "ðŸ§¸", name: "Kids",
+    icon: "🧸", name: "Kids",
     settings: { ...DEFAULT_SETTINGS, blockedCategories: ["politics","news","crypto","sports"], hideShorts: false, hideWatched: false }
   },
   study: {
-    icon: "ðŸ“š", name: "Study",
+    icon: "📚", name: "Study",
     settings: { ...DEFAULT_SETTINGS, blockedCategories: ["games","music","movies","sports","news","politics"], hideShorts: true, hideWatched: true, optimize: true }
   },
   night: {
-    icon: "ðŸŒ™", name: "Night",
+    icon: "🌙", name: "Night",
     settings: { ...DEFAULT_SETTINGS, blockedCategories: ["news","politics","sports"], hideShorts: false, hideWatched: true }
   }
 };
@@ -73,7 +73,7 @@ const DEFAULT_THEME = {
 let modalState = {
   mode: "new",
   presetKey: "custom",
-  icon: "â­",
+  icon: "⭐",
   profileId: null
 };
 
@@ -127,14 +127,14 @@ function applyProfile(id) {
   activeProfileId = id;
   save();
   render();
-  showToast(`${p.icon || "â­"} Switched to "${p.name}"`, "ok");
+  showToast(`${p.icon || "⭐"} Switched to "${p.name}"`, "ok");
 }
 
 /* ===== Focus Mode ===== */
 
 function startFocusMode(profileId, minutes) {
   const p = profiles.find(x => x.id === profileId);
-  if (!p) { showToast("âš  Pick a profile", "err"); return; }
+  if (!p) { showToast("⚠ Pick a profile", "err"); return; }
   const mins = Math.max(1, Math.min(600, parseInt(minutes, 10) || 60));
 
   focusState.active = true;
@@ -150,7 +150,7 @@ function startFocusMode(profileId, minutes) {
   startFocusTick();
   renderFocusBanner();
   document.body.classList.add("focus-active");
-  showToast(`ðŸŽ¯ Focus: "${p.name}" for ${mins} min`, "ok");
+  showToast(`🎯 Focus: "${p.name}" for ${mins} min`, "ok");
 }
 
 function stopFocusMode(restore = true) {
@@ -173,7 +173,7 @@ function stopFocusMode(restore = true) {
   stopFocusTick();
   renderFocusBanner();
   document.body.classList.remove("focus-active");
-  showToast("ðŸŽ¯ Focus mode ended", "ok");
+  showToast("🎯 Focus mode ended", "ok");
 }
 
 function startFocusTick() {
@@ -230,11 +230,11 @@ function populateFocusProfiles() {
   const sel = document.getElementById("focusProfile");
   if (!sel) return;
   const cur = sel.value;
-  sel.innerHTML = "";
+  sel.replaceChildren();
   profiles.forEach(p => {
     const opt = document.createElement("option");
     opt.value = p.id;
-    opt.textContent = `${p.icon || "â­"} ${p.name}`;
+    opt.textContent = `${p.icon || "⭐"} ${p.name}`;
     sel.appendChild(opt);
   });
   if (cur && profiles.find(p => p.id === cur)) sel.value = cur;
@@ -269,7 +269,7 @@ function renderThemes() {
 
   const list = document.getElementById("themeList");
   if (!list) return;
-  list.innerHTML = "";
+  list.replaceChildren();
 
   themes.forEach(t => {
     const item = document.createElement("div");
@@ -278,11 +278,11 @@ function renderThemes() {
     const thumb = document.createElement("div");
     thumb.className = "theme-thumb" + (t.isDefault ? " default" : "");
     if (t.isDefault) {
-      thumb.textContent = "ðŸŽ¬";
+      thumb.textContent = "🎬";
     } else if (t.url) {
       thumb.style.backgroundImage = `url("${t.url}")`;
     } else {
-      thumb.textContent = "ðŸ–¼";
+      thumb.textContent = "🖼";
     }
     item.appendChild(thumb);
 
@@ -303,7 +303,7 @@ function renderThemes() {
       else if (t.source === "file") bits.push("File");
       if (t.dim) bits.push("Dim");
       if (t.blur) bits.push("Blur");
-      sub.textContent = bits.join(" Â· ") || "No image";
+      sub.textContent = bits.join(" · ") || "No image";
     }
     info.appendChild(sub);
 
@@ -316,7 +316,7 @@ function renderThemes() {
       const edit = document.createElement("button");
       edit.className = "theme-act";
       edit.title = "Edit";
-      edit.textContent = "âœŽ";
+      edit.textContent = "✎";
       edit.onclick = (e) => {
         e.stopPropagation();
         openThemeModal("edit", t.id);
@@ -326,7 +326,7 @@ function renderThemes() {
       const del = document.createElement("button");
       del.className = "theme-act del";
       del.title = "Delete";
-      del.textContent = "ðŸ—‘";
+      del.textContent = "🗑";
       del.onclick = (e) => {
         e.stopPropagation();
         deleteTheme(t.id);
@@ -338,13 +338,13 @@ function renderThemes() {
 
     item.onclick = () => {
       if (focusState.active) {
-        showToast("ðŸŽ¯ Focus mode active", "err");
+        showToast("🎯 Focus mode active", "err");
         return;
       }
       settings.activeThemeId = t.id;
       save();
       renderThemes();
-      showToast(`ðŸŽ¨ Theme: ${t.name}`, "ok");
+      showToast(`🎨 Theme: ${t.name}`, "ok");
     };
 
     list.appendChild(item);
@@ -442,7 +442,7 @@ function deleteTheme(id) {
   if (settings.activeThemeId === id) settings.activeThemeId = "default";
   save();
   renderThemes();
-  showToast(`âœ” Deleted "${t.name}"`, "ok");
+  showToast(`✔ Deleted "${t.name}"`, "ok");
 }
 
 document.querySelectorAll("#themeModal .bg-src-tab").forEach(tab => {
@@ -459,11 +459,11 @@ document.getElementById("tmFile").onchange = (e) => {
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
-    showToast("âš  Not an image", "err");
+    showToast("⚠ Not an image", "err");
     return;
   }
   if (file.size > 8 * 1024 * 1024) {
-    showToast("âš  Image too big (max 8 MB)", "err");
+    showToast("⚠ Image too big (max 8 MB)", "err");
     return;
   }
 
@@ -474,7 +474,7 @@ document.getElementById("tmFile").onchange = (e) => {
     themeModalState.source = "file";
     renderThemeModalPreview();
   };
-  reader.onerror = () => showToast("âš  Failed to read file", "err");
+  reader.onerror = () => showToast("⚠ Failed to read file", "err");
   reader.readAsDataURL(file);
 };
 
@@ -501,7 +501,7 @@ document.getElementById("themeModal").onclick = (e) => {
 document.getElementById("tmSave").onclick = () => {
   const name = document.getElementById("tmName").value.trim();
   if (!name) {
-    showToast("âš  Enter a theme name", "err");
+    showToast("⚠ Enter a theme name", "err");
     return;
   }
 
@@ -522,7 +522,7 @@ document.getElementById("tmSave").onclick = () => {
     settings.activeThemeId = t.id;
     save();
     renderThemes();
-    showToast(`âœ” Created "${name}"`, "ok");
+    showToast(`✔ Created "${name}"`, "ok");
   } else {
     const t = themes.find(x => x.id === themeModalState.themeId);
     if (!t) return;
@@ -534,7 +534,7 @@ document.getElementById("tmSave").onclick = () => {
     t.blur = blur;
     save();
     renderThemes();
-    showToast(`âœ” Updated "${name}"`, "ok");
+    showToast(`✔ Updated "${name}"`, "ok");
   }
 
   closeThemeModal();
@@ -554,12 +554,17 @@ function renderProfilesBar() {
   const label = document.getElementById("activeProfileLabel");
   if (!scroll) return;
 
-  scroll.innerHTML = "";
+  scroll.replaceChildren();
 
   profiles.forEach(p => {
     const chip = document.createElement("button");
     chip.className = "profile-chip" + (p.id === activeProfileId ? " active" : "");
-    chip.innerHTML = `<span class="pc-icon">${p.icon || "â­"}</span><span>${escapeHtml(p.name)}</span>`;
+    const icon = document.createElement("span");
+    icon.className = "pc-icon";
+    icon.textContent = p.icon || "⭐";
+    const name = document.createElement("span");
+    name.textContent = p.name;
+    chip.append(icon, name);
     chip.title = p.name;
     chip.onclick = () => applyProfile(p.id);
     scroll.appendChild(chip);
@@ -568,7 +573,7 @@ function renderProfilesBar() {
   if (activeProfileId && !focusState.active) {
     const editChip = document.createElement("button");
     editChip.className = "profile-chip edit";
-    editChip.innerHTML = "âœŽ";
+    editChip.textContent = "✎";
     editChip.title = "Edit active profile";
     editChip.onclick = () => openProfileModal("edit", activeProfileId);
     scroll.appendChild(editChip);
@@ -577,7 +582,7 @@ function renderProfilesBar() {
   if (!focusState.active) {
     const newChip = document.createElement("button");
     newChip.className = "profile-chip new";
-    newChip.innerHTML = "ï¼‹ New";
+    newChip.textContent = "+ New";
     newChip.onclick = () => openProfileModal("new");
     scroll.appendChild(newChip);
   }
@@ -587,14 +592,6 @@ function renderProfilesBar() {
     if (active) label.textContent = `active: ${active.name}`;
     else label.textContent = profiles.length ? "custom" : "no profiles yet";
   }
-}
-
-function escapeHtml(s) {
-  return String(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
 }
 
 function localDateKey(date) {
@@ -627,11 +624,14 @@ function renderWatchStats(stats) {
     `${todayEntries.length} ${todayEntries.length === 1 ? "video" : "videos"} watched`;
 
   if (!days.length) {
-    container.innerHTML = '<div class="watch-empty">Your daily watch time and videos will appear here after you watch YouTube.</div>';
+    const empty = document.createElement("div");
+    empty.className = "watch-empty";
+    empty.textContent = "Your daily watch time and videos will appear here after you watch YouTube.";
+    container.replaceChildren(empty);
     return;
   }
 
-  container.innerHTML = days.map((date) => {
+  const daySections = days.map((date) => {
     const entries = Object.entries(safeStats[date] || {})
       .filter(([, entry]) => entry && Number.isFinite(entry.seconds) && entry.seconds > 0)
       .sort((a, b) => b[1].seconds - a[1].seconds);
@@ -640,26 +640,56 @@ function renderWatchStats(stats) {
     const label = date === todayKey
       ? "Today"
       : dayDate.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
-    const rows = entries.map(([videoId, entry]) => {
+
+    const section = document.createElement("section");
+    section.className = "watch-day";
+    const header = document.createElement("div");
+    header.className = "watch-day-head";
+    const dateLabel = document.createElement("span");
+    dateLabel.className = "watch-day-date";
+    dateLabel.textContent = label;
+    const totalLabel = document.createElement("span");
+    totalLabel.className = "watch-day-total";
+    totalLabel.textContent = `${formatWatchDuration(total)} · ${entries.length} ${entries.length === 1 ? "video" : "videos"}`;
+    header.append(dateLabel, totalLabel);
+
+    const table = document.createElement("table");
+    table.className = "watch-table";
+    const head = document.createElement("thead");
+    const headingRow = document.createElement("tr");
+    ["Video", "Time"].forEach((text) => {
+      const cell = document.createElement("th");
+      cell.textContent = text;
+      headingRow.appendChild(cell);
+    });
+    head.appendChild(headingRow);
+    const body = document.createElement("tbody");
+
+    entries.forEach(([videoId, entry]) => {
       const videoUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
       const title = entry.title || "Untitled video";
-      return `<tr>
-        <td><a class="watch-title" href="${escapeHtml(videoUrl)}" target="_blank" rel="noreferrer" title="${escapeHtml(title)}">${escapeHtml(title)}</a></td>
-        <td>${formatWatchDuration(entry.seconds)}</td>
-      </tr>`;
-    }).join("");
+      const titleCell = document.createElement("td");
+      const titleLink = document.createElement("a");
+      titleLink.className = "watch-title";
+      titleLink.href = videoUrl;
+      titleLink.target = "_blank";
+      titleLink.rel = "noreferrer";
+      titleLink.title = title;
+      titleLink.textContent = title;
+      titleCell.appendChild(titleLink);
 
-    return `<section class="watch-day">
-      <div class="watch-day-head">
-        <span class="watch-day-date">${escapeHtml(label)}</span>
-        <span class="watch-day-total">${formatWatchDuration(total)} Â· ${entries.length} ${entries.length === 1 ? "video" : "videos"}</span>
-      </div>
-      <table class="watch-table">
-        <thead><tr><th>Video</th><th>Time</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </section>`;
-  }).join("");
+      const timeCell = document.createElement("td");
+      timeCell.textContent = formatWatchDuration(entry.seconds);
+      const row = document.createElement("tr");
+      row.append(titleCell, timeCell);
+      body.appendChild(row);
+    });
+
+    table.append(head, body);
+    section.append(header, table);
+    return section;
+  });
+  container.replaceChildren(...daySections);
 }
 
 function loadWatchStats() {
@@ -729,14 +759,21 @@ function render() {
   updateDeveloperEditor();
 
   const list = document.getElementById("kwList");
-  list.innerHTML = "";
+  list.replaceChildren();
   if (!settings.customKeywords.length) {
-    list.innerHTML = `<div class="kw-empty">No custom words yet.</div>`;
+    const empty = document.createElement("div");
+    empty.className = "kw-empty";
+    empty.textContent = "No custom words yet.";
+    list.appendChild(empty);
   } else {
     settings.customKeywords.forEach((kw, i) => {
       const el = document.createElement("div");
       el.className = "kw";
-      el.innerHTML = `${escapeHtml(kw)} <span data-i="${i}">Ã—</span>`;
+      el.appendChild(document.createTextNode(kw));
+      const remove = document.createElement("span");
+      remove.dataset.i = String(i);
+      remove.textContent = "×";
+      el.appendChild(remove);
       list.appendChild(el);
     });
   }
@@ -775,12 +812,12 @@ function saveCustomCss(value) {
     }
     customCss = value;
     updateCustomCssEditor(value ? "Saved and applied to YouTube." : "Custom CSS cleared.");
-    showToast(value ? "âœ” Custom CSS applied" : "âœ” Custom CSS cleared", "ok");
+    showToast(value ? "✔ Custom CSS applied" : "✔ Custom CSS cleared", "ok");
   });
 }
 
 document.getElementById("customCss").addEventListener("input", () => {
-  updateCustomCssEditor("Changes will apply automaticallyâ€¦");
+  updateCustomCssEditor("Changes will apply automatically…");
   clearTimeout(customCssTimer);
   customCssTimer = setTimeout(() => {
     if (uiMode === "developer") {
@@ -874,7 +911,7 @@ function applyDeveloperConfig(automatic = false) {
       enabled: settings.enabled !== false && settings.blockAds !== false && settings.blockAdsNetwork !== false
     });
     setDeveloperConfigStatus(automatic ? "Changes applied." : "Configuration applied.");
-    if (!automatic) showToast("âœ” Developer configuration applied", "ok");
+    if (!automatic) showToast("✔ Developer configuration applied", "ok");
   } catch (error) {
     setDeveloperConfigStatus(error.message, true);
   }
@@ -882,7 +919,7 @@ function applyDeveloperConfig(automatic = false) {
 
 document.getElementById("developerConfig").addEventListener("input", () => {
   if (uiMode !== "developer") return;
-  setDeveloperConfigStatus("Changes will apply automaticallyâ€¦");
+  setDeveloperConfigStatus("Changes will apply automatically…");
   clearTimeout(developerConfigTimer);
   developerConfigTimer = setTimeout(() => applyDeveloperConfig(true), 600);
 });
@@ -927,13 +964,90 @@ document.querySelectorAll(".mode-button").forEach(button => {
     renderUiMode();
     browser.storage.sync.set({ uiMode }, () => {
       if (browser.runtime.lastError) {
-        showToast(`âš  Could not save mode: ${browser.runtime.lastError.message}`, "err");
+        showToast(`⚠ Could not save mode: ${browser.runtime.lastError.message}`, "err");
       }
     });
   };
 });
 
 document.getElementById("applyDeveloperConfig").onclick = applyDeveloperConfig;
+
+function appendChangelogInline(container, text) {
+  const tokenPattern = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
+  let offset = 0;
+  for (const match of text.matchAll(tokenPattern)) {
+    const token = match[0];
+    const index = match.index;
+    if (index > offset) container.appendChild(document.createTextNode(text.slice(offset, index)));
+
+    const element = document.createElement(token.startsWith("**") ? "b" : token.startsWith("*") ? "i" : "code");
+    element.textContent = token.startsWith("**")
+      ? token.slice(2, -2)
+      : token.slice(1, -1);
+    container.appendChild(element);
+    offset = index + token.length;
+  }
+  if (offset < text.length) container.appendChild(document.createTextNode(text.slice(offset)));
+}
+
+function renderChangelog(entries, error) {
+  const content = document.getElementById("changelogContent");
+  if (!Array.isArray(entries) || entries.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "changelog-empty";
+    empty.textContent = error ? `Could not load changelog: ${error}` : "No changelog available.";
+    content.replaceChildren(empty);
+    return;
+  }
+
+  const nodes = entries.map((entry) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "changelog-entry";
+
+    const header = document.createElement("div");
+    header.className = "changelog-head";
+    const version = document.createElement("span");
+    version.className = "changelog-ver";
+    version.textContent = `v${String(entry.version || "")}`;
+    header.appendChild(version);
+    if (entry.date) {
+      const date = document.createElement("span");
+      date.className = "changelog-date";
+      date.textContent = String(entry.date);
+      header.appendChild(date);
+    }
+
+    const body = document.createElement("div");
+    body.className = "changelog-body";
+    let list;
+    String(entry.body || "").split(/\r?\n/).forEach((line) => {
+      const heading = line.match(/^###\s+(.+)$/);
+      const item = line.match(/^\s*[-*]\s+(.+)$/);
+      if (heading) {
+        list = null;
+        const element = document.createElement("h5");
+        appendChangelogInline(element, heading[1]);
+        body.appendChild(element);
+      } else if (item) {
+        if (!list) {
+          list = document.createElement("ul");
+          body.appendChild(list);
+        }
+        const element = document.createElement("li");
+        appendChangelogInline(element, item[1]);
+        list.appendChild(element);
+      } else {
+        list = null;
+        if (line) appendChangelogInline(body, line);
+        body.appendChild(document.createElement("br"));
+      }
+    });
+
+    wrapper.append(header, body);
+    return wrapper;
+  });
+  content.replaceChildren(...nodes);
+}
 
 function renderUpdate(state) {
   const versionEl = document.getElementById("versionInfo");
@@ -945,29 +1059,29 @@ function renderUpdate(state) {
   statusEl.className = "update-status";
 
   if (!state) {
-    statusEl.textContent = "Checking for updatesâ€¦";
+    statusEl.textContent = "Checking for updates…";
     btn.style.display = "none";
     return;
   }
   if (state.error) {
-    statusEl.textContent = "âš  Update check failed";
+    statusEl.textContent = "⚠ Update check failed";
     statusEl.title = state.error;
     statusEl.classList.add("error");
     btn.style.display = "none";
+    renderChangelog(state.changelogEntries, state.changelogError || state.error);
     return;
   }
   if (state.hasUpdate) {
-    statusEl.textContent = `ðŸŽ‰ Update available: v${state.remoteVersion}`;
+    statusEl.textContent = `🎉 Update available: v${state.remoteVersion}`;
     statusEl.classList.add("available");
     btn.style.display = "block";
   } else {
-    statusEl.textContent = "âœ” You're up to date";
+    statusEl.textContent = "✔ You're up to date";
     statusEl.classList.add("ok");
     btn.style.display = "none";
   }
 
-  const content = document.getElementById("changelogContent");
-  content.innerHTML = state.changelogHtml || `<div class="changelog-empty">No changelog available.</div>`;
+  renderChangelog(state.changelogEntries, state.changelogError);
 }
 
 function showToast(text, type = "") {
@@ -982,7 +1096,7 @@ function showToast(text, type = "") {
 
 function openProfileModal(mode, profileId) {
   if (focusState.active) {
-    showToast("ðŸŽ¯ Focus mode active", "err");
+    showToast("🎯 Focus mode active", "err");
     return;
   }
 
@@ -1004,7 +1118,7 @@ function openProfileModal(mode, profileId) {
     nameInput.value = "";
     deleteBtn.style.display = "none";
     modalState.presetKey = "custom";
-    modalState.icon = "â­";
+    modalState.icon = "⭐";
     presetGrid.querySelector('[data-preset="custom"]').classList.add("active");
   } else {
     const p = profiles.find(x => x.id === profileId);
@@ -1013,7 +1127,7 @@ function openProfileModal(mode, profileId) {
     subEl.textContent = `Editing "${p.name}"`;
     nameInput.value = p.name;
     deleteBtn.style.display = "block";
-    modalState.icon = p.icon || "â­";
+    modalState.icon = p.icon || "⭐";
     modalState.presetKey = null;
   }
 
@@ -1066,7 +1180,7 @@ document.getElementById("profileModal").onclick = (e) => {
 
 document.getElementById("pmSave").onclick = () => {
   const name = document.getElementById("pmName").value.trim();
-  if (!name) { showToast("âš  Enter a profile name", "err"); return; }
+  if (!name) { showToast("⚠ Enter a profile name", "err"); return; }
 
   if (modalState.mode === "new") {
     let baseSettings;
@@ -1081,7 +1195,7 @@ document.getElementById("pmSave").onclick = () => {
     settings = { ...DEFAULT_SETTINGS, ...deepClone(baseSettings) };
     save();
     render();
-    showToast(`âœ” Created "${name}"`, "ok");
+    showToast(`✔ Created "${name}"`, "ok");
   } else {
     const p = profiles.find(x => x.id === modalState.profileId);
     if (p) {
@@ -1089,7 +1203,7 @@ document.getElementById("pmSave").onclick = () => {
       p.icon = modalState.icon;
       save();
       render();
-      showToast(`âœ” Updated "${name}"`, "ok");
+      showToast(`✔ Updated "${name}"`, "ok");
     }
   }
   closeProfileModal();
@@ -1104,7 +1218,7 @@ document.getElementById("pmDelete").onclick = () => {
   save();
   render();
   closeProfileModal();
-  showToast(`âœ” Deleted "${p.name}"`, "ok");
+  showToast(`✔ Deleted "${p.name}"`, "ok");
 };
 
 /* ===== Tabs, chips, misc ===== */
@@ -1172,11 +1286,11 @@ document.getElementById("clearWatchStats").onclick = () => {
   if (!confirm("Clear all saved YouTube watch history?")) return;
   browser.storage.local.remove("youtubeWatchStats", () => {
     if (browser.runtime.lastError) {
-      showToast(`âš  ${browser.runtime.lastError.message}`, "err");
+      showToast(`⚠ ${browser.runtime.lastError.message}`, "err");
       return;
     }
     renderWatchStats({});
-    showToast("âœ” Watch history cleared", "ok");
+    showToast("✔ Watch history cleared", "ok");
   });
 };
 
@@ -1195,7 +1309,7 @@ browser.storage.onChanged.addListener((changes, area) => {
 });
 
 document.getElementById("checkUpdate").onclick = () => {
-  document.getElementById("updateStatus").textContent = "Checkingâ€¦";
+  document.getElementById("updateStatus").textContent = "Checking…";
   browser.runtime.sendMessage({ type: "checkForUpdates" });
 };
 document.getElementById("updateBtn").onclick = () => {
@@ -1247,7 +1361,7 @@ function exportSettings() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast("âœ” Settings exported", "ok");
+  showToast("✔ Settings exported", "ok");
 }
 
 function importSettings(file) {
@@ -1275,7 +1389,7 @@ function importSettings(file) {
         profiles = data.profiles.map(p => ({
           id: p.id || uid(),
           name: p.name || "Imported",
-          icon: p.icon || "â­",
+          icon: p.icon || "⭐",
           settings: { ...DEFAULT_SETTINGS, ...(p.settings || {}) }
         }));
       }
@@ -1297,7 +1411,7 @@ function importSettings(file) {
         customCss = data.customCss;
         browser.storage.local.set({ youtubeCustomCss: customCss }, () => {
           if (browser.runtime.lastError) {
-            showToast(`âš  Could not restore custom CSS: ${browser.runtime.lastError.message}`, "err");
+            showToast(`⚠ Could not restore custom CSS: ${browser.runtime.lastError.message}`, "err");
             return;
           }
           updateCustomCssEditor();
@@ -1311,12 +1425,12 @@ function importSettings(file) {
       browser.runtime.sendMessage({ type: "applyAdBlock", enabled: settings.blockAds !== false });
 
       const ver = data._extensionVersion ? ` (from v${data._extensionVersion})` : "";
-      showToast(`âœ” Settings imported${ver}`, "ok");
+      showToast(`✔ Settings imported${ver}`, "ok");
     } catch (err) {
-      showToast(`âš  ${err.message}`, "err");
+      showToast(`⚠ ${err.message}`, "err");
     }
   };
-  reader.onerror = () => showToast("âš  Failed to read file", "err");
+  reader.onerror = () => showToast("⚠ Failed to read file", "err");
   reader.readAsText(file);
 }
 
@@ -1412,7 +1526,7 @@ document.getElementById("kwInput").addEventListener("keydown", (e) => {
 });
 
 document.getElementById("reset").onclick = () => {
-  if (focusState.active) { showToast("ðŸŽ¯ Focus mode active", "err"); return; }
+  if (focusState.active) { showToast("🎯 Focus mode active", "err"); return; }
   if (!confirm("Reset ALL settings, delete all profiles and themes?")) return;
   settings = { ...DEFAULT_SETTINGS };
   profiles = [];
@@ -1421,7 +1535,7 @@ document.getElementById("reset").onclick = () => {
   customCss = "";
   browser.storage.local.remove("youtubeCustomCss", () => {
     if (browser.runtime.lastError) {
-      showToast(`âš  Could not clear custom CSS: ${browser.runtime.lastError.message}`, "err");
+      showToast(`⚠ Could not clear custom CSS: ${browser.runtime.lastError.message}`, "err");
     }
   });
   ensureThemes();
@@ -1429,16 +1543,16 @@ document.getElementById("reset").onclick = () => {
   render();
   updateCustomCssEditor();
   browser.runtime.sendMessage({ type: "applyAdBlock", enabled: true });
-  showToast("âœ” Reset complete", "ok");
+  showToast("✔ Reset complete", "ok");
 };
 
 /* ===== Focus buttons ===== */
 
 document.getElementById("focusStart").onclick = () => {
-  if (focusState.active) { showToast("ðŸŽ¯ Already active", "err"); return; }
+  if (focusState.active) { showToast("🎯 Already active", "err"); return; }
   const sel = document.getElementById("focusProfile");
   const durInput = document.getElementById("focusDuration");
-  if (!sel || !sel.value) { showToast("âš  Add a profile first", "err"); return; }
+  if (!sel || !sel.value) { showToast("⚠ Add a profile first", "err"); return; }
   startFocusMode(sel.value, durInput.value);
 };
 
@@ -1476,7 +1590,7 @@ browser.storage.sync.get(["settings", "profiles", "activeProfileId", "uiMode"], 
   uiMode = res.uiMode === "developer" ? "developer" : "manual";
 
   if (!Array.isArray(res.profiles) && res.settings) {
-    profiles = [{ id: uid(), name: "Default", icon: "â­", settings: { ...DEFAULT_SETTINGS, ...res.settings } }];
+    profiles = [{ id: uid(), name: "Default", icon: "⭐", settings: { ...DEFAULT_SETTINGS, ...res.settings } }];
     activeProfileId = profiles[0].id;
     browser.storage.sync.set({ profiles, activeProfileId });
   }
