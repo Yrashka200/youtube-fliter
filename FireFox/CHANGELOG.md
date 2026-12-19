@@ -3,20 +3,10 @@
 ## [1.6.2]
 
 ### Added
-- Firefox-specific What's New page shown after extension updates
-- Firefox WebExtension compatibility for update and changelog handling
-- Guided first-run setup for configuring filters and creating a profile
-- Local YouTube watch-time statistics by day and watched video
-- Site font, text size and video-card style controls
-- Custom YouTube themes and theme management
-- Focus mode with 15-minute, 30-minute, 1-hour and custom durations
-- Separate ad blocking for videos, banners, popups and network requests
-- Additional YouTube performance optimization options
-- Up to 20,000 characters of custom CSS for YouTube
-- Settings backups now include profiles and themes
+- Winter-night popup theme with animated snowfall
 
 ### Fixed
-- Improved update notifications and release-note display
+- Restored UTF-8 text and Russian filter keywords
 
 ## [1.6.0]
 

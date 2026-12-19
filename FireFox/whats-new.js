@@ -26,16 +26,7 @@ function renderBundledFallback(container, state) {
   addedHeading.textContent = "Added";
   const addedList = document.createElement("ul");
   [
-    "Guided first-run setup for configuring filters and creating a profile.",
-    "Local YouTube watch-time statistics by day and watched video.",
-    "Site font, text size and video-card style controls.",
-    "Custom YouTube themes and theme management.",
-    "Focus mode with 15-minute, 30-minute, 1-hour and custom durations.",
-    "Separate ad blocking for videos, banners, popups and network requests.",
-    "Additional YouTube performance optimization options.",
-    "Up to 20,000 characters of custom CSS for YouTube.",
-    "Settings backups now include profiles and themes.",
-    "Firefox-specific What's New page and update/changelog handling."
+    "Winter-night popup theme with animated snowfall."
   ].forEach((text) => {
     const item = document.createElement("li");
     item.textContent = text;
@@ -45,9 +36,13 @@ function renderBundledFallback(container, state) {
   const fixedHeading = document.createElement("h2");
   fixedHeading.textContent = "Fixed";
   const fixedList = document.createElement("ul");
-  const fixedItem = document.createElement("li");
-  fixedItem.textContent = "Improved update notifications and release-note display.";
-  fixedList.appendChild(fixedItem);
+  [
+    "Restored UTF-8 text and Russian filter keywords."
+  ].forEach((text) => {
+    const item = document.createElement("li");
+    item.textContent = text;
+    fixedList.appendChild(item);
+  });
 
   body.append(addedHeading, addedList, fixedHeading, fixedList);
   section.appendChild(body);
