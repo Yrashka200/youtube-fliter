@@ -3,6 +3,7 @@
     {
       "id": "welcome-001",
       "type": 1,
+      "from": "YouTube Feed Filter",
       "date": "2026-09-26",
       "title": "Welcome!",
       "message": "Hi! Thank you for installing this extension! This extension is 100% free and Open Source, so please subscribe to the author: x.com/Yrashka200",
@@ -10,8 +11,11 @@
       "linkText": "x.com/Yrashka200"
     },
     {
-      "id": "test-image-tab-001",
+      "id": "test-image-center-001",
       "type": 3,
+      "from": "YouTube Feed Filter",
+      "date": "2026-12-20",
+      "time": "18:13",
       "title": "Test image notification",
       "imageUrl": "https://w.wallhaven.cc/full/9o/wallhaven-9orey1.png"
     }

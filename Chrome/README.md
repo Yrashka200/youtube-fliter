@@ -467,14 +467,14 @@ Used for scheduled background operations.
 ### `notifications`
 
 Used for extension notifications.
-Each notification keeps a unique string `id` and has a numeric `type`: `1` is a regular text message, `2` is an image bundled with the extension using `imagePath` (relative to the extension folder), and `3` is an image from an HTTP/HTTPS `imageUrl`. Types `2` and `3` open once in a new tab when the popup is first viewed; successful opening marks the notification as seen, and the close button or Escape closes the tab.
+The popup's bell opens a dedicated notification-center tab with sender, date/time, read filters, and per-message read controls. Each notification keeps a unique string `id`; optional `from`, `date`, and `time` fields control the sender and timestamp displayed there. The numeric `type` is `1` for a regular text message, `2` for an image bundled with the extension using `imagePath` (relative to the extension folder), or `3` for an image from an HTTP/HTTPS `imageUrl`. Unread types `2` and `3` open once in a full-page image viewer inside the notification center and are then marked as read.
 
 ```json
 {
   "notifications": [
-    { "id": "message-001", "type": 1, "title": "Update", "message": "A regular message." },
-    { "id": "photo-001", "type": 2, "title": "Announcement", "imagePath": "images/announcement.jpg" },
-    { "id": "photo-002", "type": 3, "title": "Announcement", "imageUrl": "https://example.com/announcement.jpg" }
+    { "id": "message-001", "type": 1, "from": "Team", "date": "2026-12-20", "time": "18:13", "title": "Update", "message": "A regular message." },
+    { "id": "photo-001", "type": 2, "from": "Team", "title": "Announcement", "imagePath": "images/announcement.jpg" },
+    { "id": "photo-002", "type": 3, "from": "Team", "title": "Announcement", "imageUrl": "https://example.com/announcement.jpg" }
   ]
 }
 ```

@@ -732,54 +732,6 @@
       font-style: italic;
     }
 
-    #notifPanel {
-      display: none;
-      background: #1f1f1f;
-      border-bottom: 1px solid #2a2a2a;
-      padding: 10px 14px;
-      animation: slideDown .2s ease;
-      flex-shrink: 0;
-      max-height: 200px;
-      overflow-y: auto;
-    }
-    #notifPanel.open { display: block; }
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .notif-item {
-      font-size: 12px;
-      line-height: 1.5;
-      color: #ccc;
-      padding: 8px 0;
-      border-bottom: 1px dashed #2a2a2a;
-    }
-    .notif-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .notif-item:first-child { padding-top: 0; }
-    .notif-item .n-title {
-      font-weight: 700;
-      color: #fff;
-      font-size: 12px;
-      margin-bottom: 3px;
-    }
-    .notif-item .n-date {
-      font-size: 10px;
-      color: #666;
-      float: right;
-    }
-    .notif-item a {
-      color: #ff5555;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .notif-item a:hover { text-decoration: underline; }
-    .notif-empty {
-      color: #777;
-      font-size: 12px;
-      text-align: center;
-      padding: 6px 0;
-    }
-
     .hint {
       font-size: 11px;
       color: #666;
@@ -1586,8 +1538,6 @@
     <span class="fb-time" id="focusTime">00:00</span>
     <button class="fb-stop" id="focusStop">Stop</button>
   </div>
-
-  <div id="notifPanel"></div>
 
   <div class="mode-switch" role="radiogroup" aria-label="Configuration mode">
     <button class="mode-button active" type="button" role="radio" data-mode="manual" aria-checked="true">Manual</button>
