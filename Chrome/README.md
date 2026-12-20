@@ -467,6 +467,17 @@ Used for scheduled background operations.
 ### `notifications`
 
 Used for extension notifications.
+Each notification keeps a unique string `id` and has a numeric `type`: `1` is a regular text message, `2` is an image bundled with the extension using `imagePath` (relative to the extension folder), and `3` is an image from an HTTP/HTTPS `imageUrl`. Types `2` and `3` open once in a new tab when the popup is first viewed; successful opening marks the notification as seen, and the close button or Escape closes the tab.
+
+```json
+{
+  "notifications": [
+    { "id": "message-001", "type": 1, "title": "Update", "message": "A regular message." },
+    { "id": "photo-001", "type": 2, "title": "Announcement", "imagePath": "images/announcement.jpg" },
+    { "id": "photo-002", "type": 3, "title": "Announcement", "imageUrl": "https://example.com/announcement.jpg" }
+  ]
+}
+```
 
 ### `declarativeNetRequest`
 

@@ -1863,6 +1863,8 @@ let watchTimeLastTick = Date.now();
 let watchTimeWasPlaying = false;
 let watchTimeLastFlush = Date.now();
 let watchTimeFlushInFlight = false;
+let watchTimeContextInvalidated = false;
+let watchTimeTrackingInterval = null;
 
 function watchTimeDate(timestamp) {
   const date = new Date(timestamp);
@@ -1890,8 +1892,19 @@ function addWatchTime(videoInfo, timestamp, elapsedMs) {
   pending.remainderMs %= 1000;
 }
 
+function stopWatchTimeTracking() {
+  if (watchTimeTrackingInterval !== null) {
+    clearInterval(watchTimeTrackingInterval);
+    watchTimeTrackingInterval = null;
+  }
+  document.removeEventListener("visibilitychange", trackWatchTime);
+  window.removeEventListener("pagehide", flushWatchTime);
+  window.removeEventListener("yt-navigate-finish", trackWatchTime);
+  window.removeEventListener("yt-page-data-updated", trackWatchTime);
+}
+
 function flushWatchTime() {
-  if (watchTimeFlushInFlight) return;
+  if (watchTimeContextInvalidated || watchTimeFlushInFlight) return;
 
   const snapshot = [];
   Object.entries(watchTimePending).forEach(([date, day]) => {
@@ -1929,6 +1942,14 @@ function flushWatchTime() {
         }
       }
     } catch (error) {
+      if (/extension context invalidated/i.test(String(error))) {
+        if (!watchTimeContextInvalidated) {
+          watchTimeContextInvalidated = true;
+          stopWatchTimeTracking();
+          console.info("Watch-time tracking paused because the extension was reloaded. Reload this YouTube tab to resume.");
+        }
+        return;
+      }
       console.warn("Could not save YouTube watch time:", error);
     }
   })).finally(() => {
@@ -1937,7 +1958,7 @@ function flushWatchTime() {
 }
 
 function trackWatchTime() {
-  if (!isTopLevelYouTubePage()) return;
+  if (watchTimeContextInvalidated || !isTopLevelYouTubePage()) return;
 
   const now = Date.now();
   const current = getWatchVideo();
@@ -1960,7 +1981,7 @@ function trackWatchTime() {
 }
 
 if (isTopLevelYouTubePage()) {
-  setInterval(trackWatchTime, 1000);
+  watchTimeTrackingInterval = setInterval(trackWatchTime, 1000);
   trackWatchTime();
   document.addEventListener("visibilitychange", trackWatchTime);
   window.addEventListener("pagehide", flushWatchTime);
