@@ -2,6 +2,8 @@
 
 YouTube Feed Filter is a free, open-source Chrome extension for personalizing YouTube. It helps reduce unwanted recommendations, customize the viewing experience, and manage YouTube watch time.
 
+ ## Download from Mozila Addons now: https://addons.mozilla.org/en-US/firefox/addon/youtube-feed-filter200/ 
+
 ## Features
 
 - Filter recommendations by category, keyword, language, Shorts, and watched status.
