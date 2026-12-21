@@ -1179,6 +1179,144 @@
       font-variant-numeric: tabular-nums;
     }
     .watch-summary-sub { margin-top: 3px; color: #999; font-size: 11px; }
+    .watch-periods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin: 0 0 10px;
+      padding: 4px;
+      border: 1px solid #303030;
+      border-radius: 9px;
+      background: #202020;
+    }
+    .watch-period {
+      padding: 7px 4px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #999;
+      font: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .watch-period.active {
+      background: #383838;
+      color: #fff;
+      font-weight: 700;
+    }
+    .watch-period:focus-visible { outline: 2px solid #ff7777; outline-offset: 1px; }
+    .watch-dashboard {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .watch-chart {
+      min-width: 0;
+      padding: 11px;
+      border: 1px solid #303030;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #252525, #1d1d1d);
+    }
+    .watch-chart-main { grid-column: 1 / -1; padding: 13px; }
+    .watch-chart-title {
+      color: #ddd;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .watch-chart-subtitle { margin-top: 3px; color: #888; font-size: 10px; }
+    .watch-metric {
+      margin-top: 8px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+    .watch-metric-small { font-size: 13px; line-height: 1.35; }
+    .watch-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 94px;
+      margin-top: 12px;
+    }
+    .watch-bar-item {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+    .watch-bar-value {
+      max-width: 100%;
+      overflow: hidden;
+      color: #aaa;
+      font-size: 9px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .watch-bar {
+      width: min(100%, 22px);
+      min-height: 3px;
+      height: var(--bar-height);
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, #ff7777, #e53935);
+    }
+    .watch-bar-label {
+      max-width: 100%;
+      overflow: hidden;
+      color: #888;
+      font-size: 9px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .watch-video-bars {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .watch-video-bar { min-width: 0; }
+    .watch-video-bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      color: #bbb;
+      font-size: 9px;
+    }
+    .watch-video-bar-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .watch-video-bar-track {
+      height: 5px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #383838;
+    }
+    .watch-video-bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: #ff6666;
+    }
+    .watch-chart-empty {
+      grid-column: 1 / -1;
+      padding: 15px 10px;
+      color: #888;
+      font-size: 11px;
+      text-align: center;
+    }
+    .watch-history-label {
+      margin: 14px 0 8px;
+      color: #ddd;
+      font-size: 12px;
+      font-weight: 700;
+    }
     .watch-day {
       overflow: hidden;
       margin-bottom: 10px;
@@ -1850,6 +1988,13 @@
         <div class="watch-summary-value" id="watchTodayTime">0m</div>
         <div class="watch-summary-sub" id="watchTodayVideos">0 videos watched</div>
       </div>
+      <div class="watch-periods" role="group" aria-label="Statistics period">
+        <button class="watch-period" type="button" data-watch-period="day" aria-pressed="false">Day</button>
+        <button class="watch-period active" type="button" data-watch-period="week" aria-pressed="true">Week</button>
+        <button class="watch-period" type="button" data-watch-period="month" aria-pressed="false">Month</button>
+      </div>
+      <div id="watchDashboard" class="watch-dashboard" aria-live="polite"></div>
+      <div class="watch-history-label">Watch history</div>
       <div id="watchStats"></div>
       <button class="watch-clear" id="clearWatchStats">Clear watch history</button>
     </div>

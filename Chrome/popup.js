@@ -92,6 +92,7 @@ let focusState = {
   prevProfileId: null
 };
 let focusTickTimer = null;
+let watchStatsPeriod = "week";
 
 function uid() {
   return "p_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -614,6 +615,7 @@ function formatWatchDuration(seconds) {
 
 function renderWatchStats(stats) {
   const container = document.getElementById("watchStats");
+  const dashboard = document.getElementById("watchDashboard");
   const todayKey = localDateKey(new Date());
   const safeStats = stats && typeof stats === "object" && !Array.isArray(stats) ? stats : {};
   const days = Object.keys(safeStats).filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date)).sort().reverse();
@@ -625,6 +627,93 @@ function renderWatchStats(stats) {
   document.getElementById("watchTodayTime").textContent = formatWatchDuration(todaySeconds);
   document.getElementById("watchTodayVideos").textContent =
     `${todayEntries.length} ${todayEntries.length === 1 ? "video" : "videos"} watched`;
+
+  const periodLength = watchStatsPeriod === "day" ? 1 : watchStatsPeriod === "month" ? 30 : 7;
+  const periodDays = [];
+  const startDate = new Date();
+  startDate.setHours(0, 0, 0, 0);
+  startDate.setDate(startDate.getDate() - periodLength + 1);
+  for (let offset = 0; offset < periodLength; offset++) {
+    const date = new Date(startDate);
+    date.setDate(startDate.getDate() + offset);
+    const key = localDateKey(date);
+    const entries = Object.entries(safeStats[key] || {}).filter(([, entry]) =>
+      entry && Number.isFinite(entry.seconds) && entry.seconds > 0
+    );
+    periodDays.push({
+      key,
+      date,
+      entries,
+      seconds: entries.reduce((sum, [, entry]) => sum + entry.seconds, 0)
+    });
+  }
+  const periodEntries = periodDays.reduce((all, day) => all.concat(day.entries), []);
+  const periodSeconds = periodDays.reduce((sum, day) => sum + day.seconds, 0);
+  const periodVideos = new Set(periodEntries.map(([videoId]) => videoId)).size;
+  const videoTotals = new Map();
+  periodEntries.forEach(([videoId, entry]) => {
+    const previous = videoTotals.get(videoId) || { title: entry.title || "Untitled video", seconds: 0 };
+    previous.seconds += entry.seconds;
+    if (entry.title) previous.title = entry.title;
+    videoTotals.set(videoId, previous);
+  });
+  const topVideos = Array.from(videoTotals.values()).sort((a, b) => b.seconds - a.seconds).slice(0, 5);
+  const periodLabel = watchStatsPeriod === "day" ? "Today" : watchStatsPeriod === "month" ? "Last 30 days" : "Last 7 days";
+  let chartMarkup = "";
+
+  if (watchStatsPeriod === "day") {
+    const maxVideoSeconds = Math.max(1, ...topVideos.map(video => video.seconds));
+    chartMarkup = topVideos.length
+      ? `<div class="watch-video-bars">${topVideos.map(video => `
+          <div class="watch-video-bar">
+            <div class="watch-video-bar-head">
+              <span class="watch-video-bar-title" title="${escapeHtml(video.title)}">${escapeHtml(video.title)}</span>
+              <span>${formatWatchDuration(video.seconds)}</span>
+            </div>
+            <div class="watch-video-bar-track"><div class="watch-video-bar-fill" style="width:${Math.max(3, Math.round(video.seconds / maxVideoSeconds * 100))}%"></div></div>
+          </div>`).join("")}</div>`
+      : '<div class="watch-chart-empty">Watch a video today to see the daily chart.</div>';
+  } else {
+    const maxDaySeconds = Math.max(1, ...periodDays.map(day => day.seconds));
+    chartMarkup = `<div class="watch-bars">${periodDays.map(day => {
+      const label = watchStatsPeriod === "week"
+        ? day.date.toLocaleDateString(undefined, { weekday: "short" })
+        : String(day.date.getDate());
+      const height = day.seconds > 0 ? Math.max(5, Math.round(day.seconds / maxDaySeconds * 52)) : 3;
+      const showMonthLabel = day.date.getDate() === 1 || day.date.getDate() % 5 === 0;
+      return `<div class="watch-bar-item" title="${escapeHtml(day.date.toLocaleDateString())}: ${escapeHtml(formatWatchDuration(day.seconds))}">
+        <span class="watch-bar-value">${watchStatsPeriod === "month" || !day.seconds ? "" : escapeHtml(formatWatchDuration(day.seconds))}</span>
+        <span class="watch-bar" style="--bar-height:${height}px"></span>
+        <span class="watch-bar-label">${watchStatsPeriod === "month" && !showMonthLabel ? "" : escapeHtml(label)}</span>
+      </div>`;
+    }).join("")}</div>`;
+  }
+
+  const topVideo = topVideos[0];
+  dashboard.innerHTML = `
+    <section class="watch-chart watch-chart-main">
+      <div class="watch-chart-title">${watchStatsPeriod === "day" ? "Today by video" : "Daily watch time"}</div>
+      <div class="watch-chart-subtitle">${escapeHtml(periodLabel)}</div>
+      ${chartMarkup}
+    </section>
+    <section class="watch-chart">
+      <div class="watch-chart-title">Total time</div>
+      <div class="watch-metric">${escapeHtml(formatWatchDuration(periodSeconds))}</div>
+      <div class="watch-chart-subtitle">${escapeHtml(periodLabel)}</div>
+    </section>
+    <section class="watch-chart">
+      <div class="watch-chart-title">${watchStatsPeriod === "day" ? "Videos watched" : "Top video"}</div>
+      ${watchStatsPeriod === "day"
+        ? `<div class="watch-metric">${periodVideos}</div><div class="watch-chart-subtitle">${periodVideos === 1 ? "video watched" : "videos watched"}</div>`
+        : topVideo
+          ? `<div class="watch-metric watch-metric-small" title="${escapeHtml(topVideo.title)}">${escapeHtml(topVideo.title)}</div><div class="watch-chart-subtitle">${escapeHtml(formatWatchDuration(topVideo.seconds))} watched</div>`
+          : '<div class="watch-metric watch-metric-small">No data yet</div>'}
+    </section>`;
+  document.querySelectorAll("[data-watch-period]").forEach(button => {
+    const active = button.dataset.watchPeriod === watchStatsPeriod;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
 
   if (!days.length) {
     container.innerHTML = '<div class="watch-empty">Your daily watch time and videos will appear here after you watch YouTube.</div>';
@@ -1122,6 +1211,13 @@ document.querySelectorAll(".tab").forEach(tab => {
       panel.classList.add("active");
     });
     if (tab.dataset.tab === "statistic") loadWatchStats();
+  };
+});
+
+document.querySelectorAll("[data-watch-period]").forEach(button => {
+  button.onclick = () => {
+    watchStatsPeriod = button.dataset.watchPeriod;
+    loadWatchStats();
   };
 });
 
