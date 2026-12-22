@@ -43,6 +43,11 @@ const DEFAULT_SETTINGS = {
   optimizeVideos: true,
   optimizeEffects: true,
   optimizeScan: true,
+  disableAI: false,
+  disableAISearch: true,
+  disableAIFeed: true,
+  disableGeminiChat: true,
+  disableAISummaries: true,
   activeThemeId: "default"
 };
 
@@ -58,6 +63,7 @@ let fakePremiumFavicon = null;
 
 const PROCESSED_ATTR = "data-yt-filter-processed";
 const HIDDEN_ATTR = "data-yt-filter-hidden";
+const AI_HIDDEN_ATTR = "data-yt-filter-ai-hidden";
 const AD_HIDDEN_ATTR = "data-yt-ad-hidden";
 const VIRTUAL_ATTR = "data-yt-virtual";
 const PLACEHOLDER_ATTR = "data-yt-placeholder";
@@ -607,6 +613,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
 function applyAll() {
   if (isMiniplayerFrame()) return;
   if (!document.documentElement) return;
+  applyAIFeatureFilters();
   document.documentElement.setAttribute("data-yt-clean", "1");
   document.documentElement.setAttribute("data-yt-modern", "1");
   applyCustomCss();
@@ -1370,6 +1377,7 @@ function scanAndFilter() {
   if (!document.body) return;
   if (isMiniplayerFrame()) return;
 
+  applyAIFeatureFilters();
   document.querySelectorAll(ITEM_SELECTOR).forEach(processItem);
   processByLinks();
 
@@ -1383,6 +1391,60 @@ function scanAndFilter() {
   if (virtualObserver && !inMiniplayer()) {
     scanVirtualRoots();
   }
+}
+
+const AI_FEATURE_RULES = [
+  { setting: "disableAISearch", pattern: /\b(?:ai search|search with ai|ai mode|ask youtube)\b/i },
+  { setting: "disableAIFeed", pattern: /\b(?:ai feed|ai-powered feed|ai-generated feed)\b/i },
+  { setting: "disableGeminiChat", pattern: /\b(?:gemini|chat with gemini|ask about this video|youtube ai assistant)\b/i },
+  { setting: "disableAISummaries", pattern: /\b(?:ai summaries|ai summary|ai-generated summary|ai overview|summarized by ai)\b/i }
+];
+const AI_FEATURE_CANDIDATE_SELECTOR =
+  "button, a, [role='button'], [role='tab'], [role='heading'], h1, h2, h3, [aria-label], [title]";
+const AI_FEATURE_CONTAINER_SELECTOR = [
+  "ytd-engagement-panel-section-list-renderer",
+  "ytd-rich-section-renderer",
+  "ytd-item-section-renderer",
+  "ytd-button-renderer",
+  "yt-button-shape",
+  "button",
+  "a",
+  "[role='button']",
+  "[role='tab']"
+].join(", ");
+
+function applyAIFeatureFilters(root = document) {
+  const matchesSelector = (element, selector) => element.matches?.(selector);
+  if (matchesSelector(root, `[${AI_HIDDEN_ATTR}]`)) root.removeAttribute(AI_HIDDEN_ATTR);
+  root.querySelectorAll?.(`[${AI_HIDDEN_ATTR}]`).forEach(element => {
+    element.removeAttribute(AI_HIDDEN_ATTR);
+  });
+
+  if (!settings.enabled || !settings.disableAI) return;
+  const activeRules = AI_FEATURE_RULES.filter(rule => settings[rule.setting] !== false);
+  if (!activeRules.length) return;
+
+  const candidates = [];
+  if (matchesSelector(root, AI_FEATURE_CANDIDATE_SELECTOR)) candidates.push(root);
+  root.querySelectorAll?.(AI_FEATURE_CANDIDATE_SELECTOR).forEach(element => {
+    candidates.push(element);
+  });
+
+  candidates.forEach(element => {
+    const ariaLabel = element.getAttribute("aria-label") || "";
+    const title = element.getAttribute("title") || "";
+    const text = matchesSelector(element, "button, a, [role='button'], [role='tab'], [role='heading'], h1, h2, h3")
+      ? (element.textContent || "").trim().slice(0, 200)
+      : "";
+    const label = `${ariaLabel} ${title} ${text}`;
+    if (!activeRules.some(rule => rule.pattern.test(label))) return;
+
+    const section = element.closest(
+      "ytd-engagement-panel-section-list-renderer, ytd-rich-section-renderer, ytd-item-section-renderer"
+    );
+    const target = section || element.closest(AI_FEATURE_CONTAINER_SELECTOR) || element;
+    target.setAttribute(AI_HIDDEN_ATTR, "1");
+  });
 }
 
 let pending = new Set();
@@ -1412,6 +1474,7 @@ const observer = new MutationObserver((mutations) => {
   for (const m of mutations) {
     for (const node of m.addedNodes) {
       if (!(node instanceof HTMLElement)) continue;
+      applyAIFeatureFilters(node);
 
       if (node.matches?.("yt-chip-cloud-renderer, ytd-feed-filter-chip-bar-renderer") ||
           node.querySelector?.("yt-chip-cloud-renderer, ytd-feed-filter-chip-bar-renderer")) {

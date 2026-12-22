@@ -22,6 +22,11 @@ const DEFAULT_SETTINGS = {
   optimizeEffects: true,
   optimizeScan: true,
   optimizeDom: true,
+  disableAI: false,
+  disableAISearch: true,
+  disableAIFeed: true,
+  disableGeminiChat: true,
+  disableAISummaries: true,
   activeThemeId: "default"
 };
 

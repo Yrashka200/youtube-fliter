@@ -57,6 +57,10 @@ html[data-yt-size="cinema"] ytd-compact-video-renderer #thumbnail {
   border-radius: 14px;
 }
 
+[data-yt-filter-ai-hidden="1"] {
+  display: none !important;
+}
+
 html[data-yt-pip-disabled="1"] .ytp-pip-button {
   display: none !important;
 }

@@ -2190,8 +2190,44 @@
           <span class="card-icon">🧪</span>
           <span>Beta Functions</span>
         </div>
-        <div class="card-body">
-          <div class="watch-empty">Nothing right now.</div>
+        <div class="card-body no-pad">
+          <label class="opt">
+            <div class="opt-text">
+              <span class="opt-title">Disable AI features</span>
+              <span class="opt-sub">Hide selected AI tools when detected on YouTube</span>
+            </div>
+            <input type="checkbox" id="disableAI" />
+          </label>
+
+          <div class="sub-opts" id="aiSubs">
+            <label class="opt">
+              <div class="opt-text">
+                <span class="opt-title">AI Search</span>
+              </div>
+              <input type="checkbox" id="disableAISearch" />
+            </label>
+            <label class="opt">
+              <div class="opt-text">
+                <span class="opt-title">AI Feed</span>
+              </div>
+              <input type="checkbox" id="disableAIFeed" />
+            </label>
+            <label class="opt">
+              <div class="opt-text">
+                <span class="opt-title">Gemini chat</span>
+              </div>
+              <input type="checkbox" id="disableGeminiChat" />
+            </label>
+            <label class="opt">
+              <div class="opt-text">
+                <span class="opt-title">AI summaries</span>
+              </div>
+              <input type="checkbox" id="disableAISummaries" />
+            </label>
+          </div>
+          <div class="hint" style="padding: 4px 12px 10px;">
+            YouTube may change these interfaces; only AI elements that can be identified are hidden.
+          </div>
         </div>
       </div>
     </div>

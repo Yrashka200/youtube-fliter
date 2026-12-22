@@ -24,6 +24,11 @@ const DEFAULT_SETTINGS = {
   optimizeVideos: true,
   optimizeEffects: true,
   optimizeScan: true,
+  disableAI: false,
+  disableAISearch: true,
+  disableAIFeed: true,
+  disableGeminiChat: true,
+  disableAISummaries: true,
   activeThemeId: "default"
 };
 const MAX_CUSTOM_CSS_LENGTH = 20000;
@@ -765,6 +770,9 @@ function renderOptSubs() {
 
   const adSubs = document.getElementById("adSubs");
   if (adSubs) adSubs.classList.toggle("open", settings.blockAds !== false);
+
+  const aiSubs = document.getElementById("aiSubs");
+  if (aiSubs) aiSubs.classList.toggle("open", !!settings.disableAI);
 }
 
 function renderMaster() {
@@ -801,6 +809,11 @@ function render() {
   document.getElementById("optimizeVideos").checked = settings.optimizeVideos !== false;
   document.getElementById("optimizeEffects").checked = settings.optimizeEffects !== false;
   document.getElementById("optimizeScan").checked = settings.optimizeScan !== false;
+  document.getElementById("disableAI").checked = !!settings.disableAI;
+  document.getElementById("disableAISearch").checked = settings.disableAISearch !== false;
+  document.getElementById("disableAIFeed").checked = settings.disableAIFeed !== false;
+  document.getElementById("disableGeminiChat").checked = settings.disableGeminiChat !== false;
+  document.getElementById("disableAISummaries").checked = settings.disableAISummaries !== false;
   document.getElementById("hideShorts").checked = settings.hideShorts;
   document.getElementById("hideWatched").checked = settings.hideWatched;
   document.getElementById("hideStreams").checked = !!settings.hideStreams;
@@ -1464,6 +1477,21 @@ document.getElementById("optimize").onchange = (e) => {
   if (focusState.active) { e.target.checked = !!settings.optimize; return; }
   settings.optimize = e.target.checked; saveCurrentToProfile(); save(); renderOptSubs();
 };
+document.getElementById("disableAI").onchange = (e) => {
+  if (focusState.active) { e.target.checked = !!settings.disableAI; return; }
+  settings.disableAI = e.target.checked; saveCurrentToProfile(); save(); renderOptSubs();
+};
+[
+  ["disableAISearch", "disableAISearch"],
+  ["disableAIFeed", "disableAIFeed"],
+  ["disableGeminiChat", "disableGeminiChat"],
+  ["disableAISummaries", "disableAISummaries"]
+].forEach(([id, setting]) => {
+  document.getElementById(id).onchange = (e) => {
+    if (focusState.active) { e.target.checked = settings[setting] !== false; return; }
+    settings[setting] = e.target.checked; saveCurrentToProfile(); save();
+  };
+});
 document.getElementById("optimizeAnimations").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.optimizeAnimations !== false; return; }
   settings.optimizeAnimations = e.target.checked; saveCurrentToProfile(); save();
