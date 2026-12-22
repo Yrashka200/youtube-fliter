@@ -28,6 +28,8 @@ const DEFAULT_SETTINGS = {
   pipEnabled: true,
   hideShorts: false,
   hideWatched: true,
+  hideStreams: false,
+  hideMixes: false,
   hideRussian: false,
   hideEnglish: false,
   fakePremium: false,
@@ -1258,6 +1260,35 @@ function shouldHideItem(item) {
     const progress = item.querySelector("#progress") ||
                      item.querySelector("ytd-thumbnail-overlay-resume-playback-renderer #progress");
     if (progress && parseFloat(progress.style.width || "0") > 90) {
+      return true;
+    }
+  }
+
+  if (settings.hideStreams) {
+    const liveBadge = item.querySelector(
+      "ytd-thumbnail-overlay-time-status-renderer, .yt-thumbnail-overlay-time-status-view-model"
+    );
+    const liveBadgeText = liveBadge?.textContent?.trim() || "";
+    const liveLabel = /\bLIVE\b/i.test(liveBadgeText);
+    const liveLink = item.querySelector('a[href*="/live/"], a[href*="live="]');
+    if (liveLabel || liveLink || /\b(live|livestream|stream)\b/i.test(text) ||
+        text.includes("стрим")) {
+      return true;
+    }
+  }
+
+  if (settings.hideMixes) {
+    const isMixRenderer = item.matches(
+      "ytd-radio-renderer, ytd-compact-radio-renderer"
+    );
+    const isMixTitle = /^\s*mix\s*[-–—:]/i.test(titleText);
+    const hasMixBadge = Array.from(item.querySelectorAll(
+      "ytd-badge-supported-renderer, .badge-shape-wiz__text"
+    )).some(badge => /\bmix\b/i.test(badge.textContent || ""));
+    const mixLink = item.querySelector(
+      'a[href*="list=RD"], a[href*="start_radio="], a[href*="/mix/"]'
+    );
+    if (isMixRenderer || isMixTitle || mixLink || hasMixBadge) {
       return true;
     }
   }

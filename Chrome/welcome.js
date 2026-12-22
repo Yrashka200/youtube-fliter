@@ -6,6 +6,8 @@ const DEFAULT_SETTINGS = {
   pipEnabled: true,
   hideShorts: false,
   hideWatched: true,
+  hideStreams: false,
+  hideMixes: false,
   hideRussian: false,
   hideEnglish: false,
   fakePremium: false,

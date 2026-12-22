@@ -9,6 +9,8 @@ const DEFAULT_SETTINGS = {
   pipEnabled: true,
   hideShorts: false,
   hideWatched: true,
+  hideStreams: false,
+  hideMixes: false,
   hideRussian: false,
   hideEnglish: false,
   fakePremium: false,
@@ -801,6 +803,8 @@ function render() {
   document.getElementById("optimizeScan").checked = settings.optimizeScan !== false;
   document.getElementById("hideShorts").checked = settings.hideShorts;
   document.getElementById("hideWatched").checked = settings.hideWatched;
+  document.getElementById("hideStreams").checked = !!settings.hideStreams;
+  document.getElementById("hideMixes").checked = !!settings.hideMixes;
   document.getElementById("hideRussian").checked = settings.hideRussian;
   document.getElementById("hideEnglish").checked = settings.hideEnglish;
   document.getElementById("siteFont").value = settings.siteFont;
@@ -1483,6 +1487,14 @@ document.getElementById("hideShorts").onchange = (e) => {
 document.getElementById("hideWatched").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.hideWatched; return; }
   settings.hideWatched = e.target.checked; saveCurrentToProfile(); save();
+};
+document.getElementById("hideStreams").onchange = (e) => {
+  if (focusState.active) { e.target.checked = !!settings.hideStreams; return; }
+  settings.hideStreams = e.target.checked; saveCurrentToProfile(); save();
+};
+document.getElementById("hideMixes").onchange = (e) => {
+  if (focusState.active) { e.target.checked = !!settings.hideMixes; return; }
+  settings.hideMixes = e.target.checked; saveCurrentToProfile(); save();
 };
 document.getElementById("hideRussian").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.hideRussian; return; }
