@@ -9,6 +9,8 @@
   pipEnabled: true,
   hideShorts: false,
   hideWatched: true,
+  hideStreams: false,
+  hideMixes: false,
   hideRussian: false,
   hideEnglish: false,
   fakePremium: false,
@@ -22,6 +24,11 @@
   optimizeVideos: true,
   optimizeEffects: true,
   optimizeScan: true,
+  disableAI: false,
+  disableAISearch: true,
+  disableAIFeed: true,
+  disableGeminiChat: true,
+  disableAISummaries: true,
   activeThemeId: "default"
 };
 const MAX_CUSTOM_CSS_LENGTH = 20000;
@@ -92,6 +99,7 @@ let focusState = {
   prevProfileId: null
 };
 let focusTickTimer = null;
+let watchStatsPeriod = "week";
 
 function uid() {
   return "p_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -623,7 +631,14 @@ function renderWatchStats(stats) {
   document.getElementById("watchTodayVideos").textContent =
     `${todayEntries.length} ${todayEntries.length === 1 ? "video" : "videos"} watched`;
 
-  if (!days.length) {
+  const periodLength = watchStatsPeriod === "day" ? 1 : watchStatsPeriod === "month" ? 30 : 7;
+  const periodStart = new Date();
+  periodStart.setHours(0, 0, 0, 0);
+  periodStart.setDate(periodStart.getDate() - periodLength + 1);
+  const periodStartKey = localDateKey(periodStart);
+  const periodDays = days.filter(date => date >= periodStartKey);
+
+  if (!periodDays.length) {
     const empty = document.createElement("div");
     empty.className = "watch-empty";
     empty.textContent = "Your daily watch time and videos will appear here after you watch YouTube.";
@@ -631,7 +646,7 @@ function renderWatchStats(stats) {
     return;
   }
 
-  const daySections = days.map((date) => {
+  const daySections = periodDays.map((date) => {
     const entries = Object.entries(safeStats[date] || {})
       .filter(([, entry]) => entry && Number.isFinite(entry.seconds) && entry.seconds > 0)
       .sort((a, b) => b[1].seconds - a[1].seconds);
@@ -704,6 +719,9 @@ function renderOptSubs() {
 
   const adSubs = document.getElementById("adSubs");
   if (adSubs) adSubs.classList.toggle("open", settings.blockAds !== false);
+
+  const aiSubs = document.getElementById("aiSubs");
+  if (aiSubs) aiSubs.classList.toggle("open", !!settings.disableAI);
 }
 
 function renderMaster() {
@@ -740,8 +758,15 @@ function render() {
   document.getElementById("optimizeVideos").checked = settings.optimizeVideos !== false;
   document.getElementById("optimizeEffects").checked = settings.optimizeEffects !== false;
   document.getElementById("optimizeScan").checked = settings.optimizeScan !== false;
+  document.getElementById("disableAI").checked = !!settings.disableAI;
+  document.getElementById("disableAISearch").checked = settings.disableAISearch !== false;
+  document.getElementById("disableAIFeed").checked = settings.disableAIFeed !== false;
+  document.getElementById("disableGeminiChat").checked = settings.disableGeminiChat !== false;
+  document.getElementById("disableAISummaries").checked = settings.disableAISummaries !== false;
   document.getElementById("hideShorts").checked = settings.hideShorts;
   document.getElementById("hideWatched").checked = settings.hideWatched;
+  document.getElementById("hideStreams").checked = !!settings.hideStreams;
+  document.getElementById("hideMixes").checked = !!settings.hideMixes;
   document.getElementById("hideRussian").checked = settings.hideRussian;
   document.getElementById("hideEnglish").checked = settings.hideEnglish;
   document.getElementById("siteFont").value = settings.siteFont;
@@ -1282,6 +1307,20 @@ document.querySelectorAll(".size-btn").forEach(btn => {
   };
 });
 
+document.querySelectorAll("[data-watch-period]").forEach(button => {
+  button.onclick = () => {
+    watchStatsPeriod = button.dataset.watchPeriod;
+    document.querySelectorAll("[data-watch-period]").forEach(item => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    browser.storage.local.get(["youtubeWatchStats"], (result) => {
+      renderWatchStats(result.youtubeWatchStats);
+    });
+  };
+});
+
 document.getElementById("clearWatchStats").onclick = () => {
   if (!confirm("Clear all saved YouTube watch history?")) return;
   browser.storage.local.remove("youtubeWatchStats", () => {
@@ -1494,6 +1533,21 @@ document.getElementById("optimizeScan").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.optimizeScan !== false; return; }
   settings.optimizeScan = e.target.checked; saveCurrentToProfile(); save();
 };
+document.getElementById("disableAI").onchange = (e) => {
+  if (focusState.active) { e.target.checked = !!settings.disableAI; return; }
+  settings.disableAI = e.target.checked; saveCurrentToProfile(); save(); renderOptSubs();
+};
+[
+  ["disableAISearch", "disableAISearch"],
+  ["disableAIFeed", "disableAIFeed"],
+  ["disableGeminiChat", "disableGeminiChat"],
+  ["disableAISummaries", "disableAISummaries"]
+].forEach(([id, setting]) => {
+  document.getElementById(id).onchange = (e) => {
+    if (focusState.active) { e.target.checked = settings[setting] !== false; return; }
+    settings[setting] = e.target.checked; saveCurrentToProfile(); save();
+  };
+});
 document.getElementById("hideShorts").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.hideShorts; return; }
   settings.hideShorts = e.target.checked; saveCurrentToProfile(); save();
@@ -1501,6 +1555,14 @@ document.getElementById("hideShorts").onchange = (e) => {
 document.getElementById("hideWatched").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.hideWatched; return; }
   settings.hideWatched = e.target.checked; saveCurrentToProfile(); save();
+};
+document.getElementById("hideStreams").onchange = (e) => {
+  if (focusState.active) { e.target.checked = !!settings.hideStreams; return; }
+  settings.hideStreams = e.target.checked; saveCurrentToProfile(); save();
+};
+document.getElementById("hideMixes").onchange = (e) => {
+  if (focusState.active) { e.target.checked = !!settings.hideMixes; return; }
+  settings.hideMixes = e.target.checked; saveCurrentToProfile(); save();
 };
 document.getElementById("hideRussian").onchange = (e) => {
   if (focusState.active) { e.target.checked = settings.hideRussian; return; }

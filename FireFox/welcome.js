@@ -6,6 +6,8 @@
   pipEnabled: true,
   hideShorts: false,
   hideWatched: true,
+  hideStreams: false,
+  hideMixes: false,
   hideRussian: false,
   hideEnglish: false,
   fakePremium: false,
@@ -20,6 +22,11 @@
   optimizeEffects: true,
   optimizeScan: true,
   optimizeDom: true,
+  disableAI: false,
+  disableAISearch: true,
+  disableAIFeed: true,
+  disableGeminiChat: true,
+  disableAISummaries: true,
   activeThemeId: "default"
 };
 

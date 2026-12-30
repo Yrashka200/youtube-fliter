@@ -1,33 +1,52 @@
-﻿const SEEN_KEY = "seenNotifications";
+const SEEN_KEY = "seenNotifications";
 
 async function loadNotifications() {
-  
+  let notifications = [];
+
   try {
-    const res = await browser.storage.local.get(["updateState"]);
-    const state = res.updateState;
-    if (state && Array.isArray(state.notifications) && state.notifications.length > 0) {
-      return state.notifications;
+    const result = await browser.storage.local.get("updateState");
+    const state = result.updateState;
+    if (state && Array.isArray(state.notifications)) {
+      notifications = state.notifications;
     }
-  } catch (e) {
-    console.warn("updateState read failed:", e);
+  } catch (error) {
+    console.warn("updateState read failed:", error);
   }
-
 
   try {
-    const res = await fetch(browser.runtime.getURL("notifications.json"), { cache: "no-store" });
-    if (!res.ok) throw new Error("Failed to load notifications");
-    const data = await res.json();
-    return Array.isArray(data.notifications) ? data.notifications : [];
-  } catch (e) {
-    console.warn("Notifications load failed:", e);
-    return [];
+    const response = await fetch(browser.runtime.getURL("notifications.json"), { cache: "no-store" });
+    if (!response.ok) throw new Error("Failed to load notifications");
+    const data = await response.json();
+    if (!Array.isArray(data.notifications)) return notifications;
+
+    const merged = [...notifications];
+    const knownIds = new Set(merged.map(notification => notification.id));
+    data.notifications.forEach(notification => {
+      if (knownIds.has(notification.id)) return;
+      merged.push(notification);
+      knownIds.add(notification.id);
+    });
+    return merged;
+  } catch (error) {
+    console.warn("Notifications load failed:", error);
+    return notifications;
   }
+}
+
+async function getSeenNotifications() {
+  const result = await browser.storage.local.get(SEEN_KEY);
+  return Array.isArray(result[SEEN_KEY]) ? result[SEEN_KEY] : [];
+}
+
+async function setSeenNotifications(ids) {
+  await browser.storage.local.set({ [SEEN_KEY]: [...new Set(ids)] });
 }
 
 function appendNotificationMessage(container, text, link, linkText) {
   const message = String(text || "");
   const label = String(linkText || link || "");
   let url;
+
   try {
     url = new URL(link);
   } catch (error) {
@@ -46,92 +65,86 @@ function appendNotificationMessage(container, text, link, linkText) {
   anchor.target = "_blank";
   anchor.rel = "noopener noreferrer";
   anchor.textContent = label;
-  container.append(
-    document.createTextNode(message.slice(0, index)),
-    anchor,
-    document.createTextNode(message.slice(index + label.length))
-  );
-}
-
-async function getSeen() {
-  return new Promise(resolve => {
-    browser.storage.local.get([SEEN_KEY], res => {
-      resolve(Array.isArray(res[SEEN_KEY]) ? res[SEEN_KEY] : []);
-    });
-  });
-}
-
-async function setSeen(ids) {
-  return new Promise(resolve => {
-    browser.storage.local.set({ [SEEN_KEY]: ids }, resolve);
-  });
+  container.append(document.createTextNode(message.slice(0, index)), anchor,
+    document.createTextNode(message.slice(index + label.length)));
 }
 
 async function renderNotifications() {
   const panel = document.getElementById("notifPanel");
-  const bell = document.getElementById("bellBtn");
-  if (!panel || !bell) return;
+  if (!panel) return;
 
   const items = await loadNotifications();
-  const seen = await getSeen();
+  const seen = await getSeenNotifications();
+  panel.replaceChildren();
 
-  const unseen = items.filter(n => !seen.includes(n.id));
-  if (unseen.length > 0) {
-    bell.classList.add("has-new");
-  } else {
-    bell.classList.remove("has-new");
-  }
-
-  if (items.length === 0) {
+  if (!items.length) {
     const empty = document.createElement("div");
     empty.className = "notif-empty";
-    empty.textContent = "No messages.";
-    panel.replaceChildren(empty);
+    empty.textContent = "No notifications";
+    panel.appendChild(empty);
     return;
   }
 
-  const notificationNodes = items.filter(item => item && typeof item === "object").map(item => {
-    const notification = document.createElement("div");
-    notification.className = "notif-item";
+  items.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "notif-item";
 
     const title = document.createElement("div");
     title.className = "n-title";
-    title.appendChild(document.createTextNode(String(item.title || "Message")));
+    title.textContent = item.title || item.from || "Notification";
+
     if (item.date) {
       const date = document.createElement("span");
       date.className = "n-date";
-      date.textContent = String(item.date);
+      date.textContent = item.date;
       title.appendChild(date);
     }
 
     const message = document.createElement("div");
     appendNotificationMessage(message, item.message, item.link, item.linkText);
-    notification.append(title, message);
-    return notification;
+    row.append(title, message);
+    panel.appendChild(row);
   });
-  panel.replaceChildren(...notificationNodes);
+
+  const unread = items.some(item => !seen.includes(item.id));
+  const bell = document.getElementById("bellBtn");
+  bell?.classList.toggle("has-new", unread);
 }
 
-document.getElementById("bellBtn").addEventListener("click", async () => {
-  const panel = document.getElementById("notifPanel");
+async function updateNotificationBadge() {
   const bell = document.getElementById("bellBtn");
+  if (!bell) return;
 
-  panel.classList.toggle("open");
-
-  if (panel.classList.contains("open")) {
-    const items = await loadNotifications();
-    const ids = items.map(n => n.id);
-    await setSeen(ids);
-    bell.classList.remove("has-new");
+  try {
+    const [items, seen] = await Promise.all([loadNotifications(), getSeenNotifications()]);
+    bell.classList.toggle("has-new", items.some(item => !seen.includes(item.id)));
+  } catch (error) {
+    console.error("Could not update notification badge:", error);
   }
-});
+}
 
+const bell = document.getElementById("bellBtn");
+if (bell) {
+  bell.addEventListener("click", async () => {
+    const panel = document.getElementById("notifPanel");
+    if (!panel) return;
+
+    panel.classList.toggle("open");
+    if (panel.classList.contains("open")) {
+      await renderNotifications();
+      const items = await loadNotifications();
+      await setSeenNotifications(items.map(item => item.id));
+      await updateNotificationBadge();
+    }
+  });
+
+  updateNotificationBadge();
+}
 
 browser.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && changes.updateState) {
-    renderNotifications();
+  if (area === "local" && (changes.updateState || changes[SEEN_KEY])) {
+    updateNotificationBadge();
   }
 });
 
 renderNotifications();
-

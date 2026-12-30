@@ -26,6 +26,10 @@ function renderBundledFallback(container, state) {
   addedHeading.textContent = "Added";
   const addedList = document.createElement("ul");
   [
+    "New filters to hide live streams and YouTube Mix playlists.",
+    "New extension beta functions for filtering additional YouTube interface elements.",
+    "Watch statistics periods for Day, Week, and Month.",
+    "The classic in-popup notification panel has been restored.",
     "Winter-night popup theme with animated snowfall."
   ].forEach((text) => {
     const item = document.createElement("li");
@@ -45,6 +49,12 @@ function renderBundledFallback(container, state) {
   });
 
   body.append(addedHeading, addedList, fixedHeading, fixedList);
+
+  const greetingsHeading = document.createElement("h2");
+  greetingsHeading.textContent = "Season's Greetings";
+  const greetings = document.createElement("p");
+  greetings.textContent = "Happy New Year 2027 and Merry Christmas to everyone!";
+  body.append(greetingsHeading, greetings);
   section.appendChild(body);
 
   const changesTitle = container.querySelector(".changes-title") ||

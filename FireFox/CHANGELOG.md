@@ -1,12 +1,19 @@
 ﻿# Changelog
 
-## [1.6.2]
+## [1.6.3]
 
 ### Added
+- Filters to hide live streams and YouTube Mix playlists
+- Extension beta functions for filtering additional YouTube interface elements
+- Day, week, and month watch-statistics periods
+- Classic in-popup notification panel
 - Winter-night popup theme with animated snowfall
 
 ### Fixed
 - Restored UTF-8 text and Russian filter keywords
+
+### Season's Greetings
+- Happy New Year 2027 and Merry Christmas to everyone!
 
 ## [1.6.0]
 

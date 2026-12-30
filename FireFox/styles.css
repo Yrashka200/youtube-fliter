@@ -39,6 +39,10 @@ html[data-yt-size="large"] ytd-compact-video-renderer #thumbnail {
   border-radius: 12px;
 }
 
+[data-yt-filter-ai-hidden="1"] {
+  display: none !important;
+}
+
 html[data-yt-size="cinema"] ytd-rich-grid-renderer {
   --ytd-rich-grid-items-per-row: 1 !important;
   --ytd-rich-grid-item-max-width: 1200px !important;
@@ -440,6 +444,12 @@ html[data-yt-modern="1"] .yt-filter-topic-source-hidden {
   display: none !important;
 }
 
+html[data-yt-modern="1"] .yt-filter-topic-menu-layer {
+  position: relative !important;
+  z-index: 2147483646 !important;
+  overflow: visible !important;
+}
+
 html[data-yt-modern="1"] .yt-filter-topic-dropdown {
   position: relative;
   z-index: 100;
@@ -515,6 +525,12 @@ html[data-yt-modern="1"] .yt-filter-topic-list {
 
 html[data-yt-modern="1"] .yt-filter-topic-list[hidden] {
   display: none !important;
+}
+
+html[data-yt-modern="1"] .yt-filter-topic-list-portal {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  box-sizing: border-box;
 }
 
 html[data-yt-modern="1"] .yt-filter-topic-option {

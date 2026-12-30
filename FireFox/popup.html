@@ -1227,6 +1227,17 @@
       font-variant-numeric: tabular-nums;
     }
     .watch-summary-sub { margin-top: 3px; color: #999; font-size: 11px; }
+    .watch-periods { display: flex; gap: 6px; margin: 10px 0; }
+    .watch-period {
+      flex: 1;
+      padding: 7px 8px;
+      border: 1px solid #392b2b;
+      border-radius: 8px;
+      background: #242424;
+      color: #aaa;
+      cursor: pointer;
+    }
+    .watch-period.active { border-color: #ff5555; background: #392323; color: #fff; }
     .watch-day {
       overflow: hidden;
       margin-bottom: 10px;
@@ -1716,6 +1727,20 @@
             </div>
             <input type="checkbox" id="hideWatched" />
           </label>
+          <label class="opt">
+            <div class="opt-text">
+              <span class="opt-title">Hide streams</span>
+              <span class="opt-sub">Hides live streams and livestream content</span>
+            </div>
+            <input type="checkbox" id="hideStreams" />
+          </label>
+          <label class="opt">
+            <div class="opt-text">
+              <span class="opt-title">Hide mixes</span>
+              <span class="opt-sub">Hides YouTube Mix playlists and mix cards</span>
+            </div>
+            <input type="checkbox" id="hideMixes" />
+          </label>
         </div>
       </div>
 
@@ -1828,6 +1853,44 @@
         </div>
       </div>
 
+      <div class="card">
+        <div class="card-head">
+          <span class="card-icon">🧪</span>
+          <span>Beta Functions</span>
+        </div>
+        <div class="card-body no-pad">
+          <label class="opt">
+            <div class="opt-text">
+              <span class="opt-title">Disable AI features</span>
+              <span class="opt-sub">Hide selected AI tools when detected on YouTube</span>
+            </div>
+            <input type="checkbox" id="disableAI" />
+          </label>
+
+          <div class="sub-opts" id="aiSubs">
+            <label class="opt">
+              <div class="opt-text"><span class="opt-title">AI Search</span></div>
+              <input type="checkbox" id="disableAISearch" />
+            </label>
+            <label class="opt">
+              <div class="opt-text"><span class="opt-title">AI Feed</span></div>
+              <input type="checkbox" id="disableAIFeed" />
+            </label>
+            <label class="opt">
+              <div class="opt-text"><span class="opt-title">Gemini chat</span></div>
+              <input type="checkbox" id="disableGeminiChat" />
+            </label>
+            <label class="opt">
+              <div class="opt-text"><span class="opt-title">AI summaries</span></div>
+              <input type="checkbox" id="disableAISummaries" />
+            </label>
+          </div>
+          <div class="hint" style="padding: 4px 12px 10px;">
+            YouTube may change these interfaces; only AI elements that can be identified are hidden.
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <div class="tab-panel" role="tabpanel" data-panel="statistic">
@@ -1835,6 +1898,11 @@
         <div class="watch-summary-label">YouTube time today</div>
         <div class="watch-summary-value" id="watchTodayTime">0m</div>
         <div class="watch-summary-sub" id="watchTodayVideos">0 videos watched</div>
+      </div>
+      <div class="watch-periods" role="group" aria-label="Statistics period">
+        <button class="watch-period" type="button" data-watch-period="day" aria-pressed="false">Day</button>
+        <button class="watch-period active" type="button" data-watch-period="week" aria-pressed="true">Week</button>
+        <button class="watch-period" type="button" data-watch-period="month" aria-pressed="false">Month</button>
       </div>
       <div id="watchStats"></div>
       <button class="watch-clear" id="clearWatchStats">Clear watch history</button>

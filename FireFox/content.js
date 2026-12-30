@@ -28,6 +28,8 @@ const DEFAULT_SETTINGS = {
   pipEnabled: true,
   hideShorts: false,
   hideWatched: true,
+  hideStreams: false,
+  hideMixes: false,
   hideRussian: false,
   hideEnglish: false,
   fakePremium: false,
@@ -41,6 +43,11 @@ const DEFAULT_SETTINGS = {
   optimizeVideos: true,
   optimizeEffects: true,
   optimizeScan: true,
+  disableAI: false,
+  disableAISearch: true,
+  disableAIFeed: true,
+  disableGeminiChat: true,
+  disableAISummaries: true,
   activeThemeId: "default"
 };
 
@@ -56,6 +63,7 @@ let fakePremiumFavicon = null;
 
 const PROCESSED_ATTR = "data-yt-filter-processed";
 const HIDDEN_ATTR = "data-yt-filter-hidden";
+const AI_HIDDEN_ATTR = "data-yt-filter-ai-hidden";
 const AD_HIDDEN_ATTR = "data-yt-ad-hidden";
 const VIRTUAL_ATTR = "data-yt-virtual";
 const PLACEHOLDER_ATTR = "data-yt-placeholder";
@@ -1262,6 +1270,35 @@ function shouldHideItem(item) {
     }
   }
 
+  if (settings.hideStreams) {
+    const liveBadge = item.querySelector(
+      "ytd-thumbnail-overlay-time-status-renderer, .yt-thumbnail-overlay-time-status-view-model"
+    );
+    const liveBadgeText = liveBadge?.textContent?.trim() || "";
+    const liveLabel = /\bLIVE\b/i.test(liveBadgeText);
+    const liveLink = item.querySelector('a[href*="/live/"], a[href*="live="]');
+    if (liveLabel || liveLink || /\b(live|livestream|stream)\b/i.test(text) ||
+        text.includes("стрим")) {
+      return true;
+    }
+  }
+
+  if (settings.hideMixes) {
+    const isMixRenderer = item.matches(
+      "ytd-radio-renderer, ytd-compact-radio-renderer"
+    );
+    const isMixTitle = /^\s*mix\s*[-–—:]/i.test(titleText);
+    const hasMixBadge = Array.from(item.querySelectorAll(
+      "ytd-badge-supported-renderer, .badge-shape-wiz__text"
+    )).some(badge => /\bmix\b/i.test(badge.textContent || ""));
+    const mixLink = item.querySelector(
+      'a[href*="list=RD"], a[href*="start_radio="], a[href*="/mix/"]'
+    );
+    if (isMixRenderer || isMixTitle || mixLink || hasMixBadge) {
+      return true;
+    }
+  }
+
   if (settings.blockedCategories.includes("music")) {
     const badge = item.querySelector("ytd-badge-supported-renderer, .badge-shape-wiz__text");
     if (badge && /mix/i.test(badge.textContent)) {
@@ -1339,6 +1376,7 @@ function scanAndFilter() {
   if (!document.body) return;
   if (isMiniplayerFrame()) return;
 
+  applyAIFeatureFilters();
   document.querySelectorAll(ITEM_SELECTOR).forEach(processItem);
   processByLinks();
 
@@ -1354,6 +1392,60 @@ function scanAndFilter() {
   }
 }
 
+const AI_FEATURE_RULES = [
+  { setting: "disableAISearch", pattern: /\b(?:ai search|search with ai|ai mode|ask youtube)\b/i },
+  { setting: "disableAIFeed", pattern: /\b(?:ai feed|ai-powered feed|ai-generated feed)\b/i },
+  { setting: "disableGeminiChat", pattern: /\b(?:gemini|chat with gemini|ask about this video|youtube ai assistant)\b/i },
+  { setting: "disableAISummaries", pattern: /\b(?:ai summaries|ai summary|ai-generated summary|ai overview|summarized by ai)\b/i }
+];
+const AI_FEATURE_CANDIDATE_SELECTOR =
+  "button, a, [role='button'], [role='tab'], [role='heading'], h1, h2, h3, [aria-label], [title]";
+const AI_FEATURE_CONTAINER_SELECTOR = [
+  "ytd-engagement-panel-section-list-renderer",
+  "ytd-rich-section-renderer",
+  "ytd-item-section-renderer",
+  "ytd-button-renderer",
+  "yt-button-shape",
+  "button",
+  "a",
+  "[role='button']",
+  "[role='tab']"
+].join(", ");
+
+function applyAIFeatureFilters(root = document) {
+  const matchesSelector = (element, selector) => element.matches?.(selector);
+  if (matchesSelector(root, `[${AI_HIDDEN_ATTR}]`)) root.removeAttribute(AI_HIDDEN_ATTR);
+  root.querySelectorAll?.(`[${AI_HIDDEN_ATTR}]`).forEach(element => {
+    element.removeAttribute(AI_HIDDEN_ATTR);
+  });
+
+  if (!settings.enabled || !settings.disableAI) return;
+  const activeRules = AI_FEATURE_RULES.filter(rule => settings[rule.setting] !== false);
+  if (!activeRules.length) return;
+
+  const candidates = [];
+  if (matchesSelector(root, AI_FEATURE_CANDIDATE_SELECTOR)) candidates.push(root);
+  root.querySelectorAll?.(AI_FEATURE_CANDIDATE_SELECTOR).forEach(element => {
+    candidates.push(element);
+  });
+
+  candidates.forEach(element => {
+    const ariaLabel = element.getAttribute("aria-label") || "";
+    const title = element.getAttribute("title") || "";
+    const text = matchesSelector(element, "button, a, [role='button'], [role='tab'], [role='heading'], h1, h2, h3")
+      ? (element.textContent || "").trim().slice(0, 200)
+      : "";
+    const label = `${ariaLabel} ${title} ${text}`;
+    if (!activeRules.some(rule => rule.pattern.test(label))) return;
+
+    const section = element.closest(
+      "ytd-engagement-panel-section-list-renderer, ytd-rich-section-renderer, ytd-item-section-renderer"
+    );
+    const target = section || element.closest(AI_FEATURE_CONTAINER_SELECTOR) || element;
+    target.setAttribute(AI_HIDDEN_ATTR, "1");
+  });
+}
+
 let pending = new Set();
 let scheduled = false;
 
@@ -1366,7 +1458,10 @@ function scheduleProcess(el) {
     const batch = Array.from(pending);
     pending.clear();
     for (const el of batch) {
-      if (el.isConnected) processItem(el);
+      if (el.isConnected) {
+        applyAIFeatureFilters(el);
+        processItem(el);
+      }
     }
   });
 }
