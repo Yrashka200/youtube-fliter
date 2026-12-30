@@ -101,8 +101,11 @@ const GRID_CONTAINER_SELECTOR = [
 const TOPIC_CHIP_SELECTOR = "yt-chip-cloud-chip-renderer";
 const TOPIC_SHAPE_SELECTOR = ".ytChipShapeChip";
 const TOPIC_MENU_ID = "yt-filter-topic-dropdown";
+const TOPIC_MENU_LAYER_CLASS = "yt-filter-topic-menu-layer";
 let topicMenuHost = null;
+let topicMenuLayer = null;
 let topicMenu = null;
+let topicMenuList = null;
 let topicMenuObserver = null;
 let topicMenuRefreshTimer = null;
 
@@ -141,9 +144,47 @@ function isTopicSelected(chip) {
 function closeTopicMenu() {
   if (!topicMenu) return;
   const trigger = topicMenu.querySelector(".yt-filter-topic-trigger");
-  const list = topicMenu.querySelector(".yt-filter-topic-list");
+  const list = topicMenuList || topicMenu.querySelector(".yt-filter-topic-list");
+  if (!list) return;
+  if (list.parentElement !== topicMenu) topicMenu.appendChild(list);
+  list.classList.remove("yt-filter-topic-list-portal");
+  list.style.removeProperty("position");
+  list.style.removeProperty("z-index");
+  list.style.removeProperty("left");
+  list.style.removeProperty("top");
+  list.style.removeProperty("width");
+  list.style.removeProperty("max-height");
   trigger.setAttribute("aria-expanded", "false");
   list.hidden = true;
+}
+
+function positionTopicMenuList() {
+  const trigger = topicMenu?.querySelector(".yt-filter-topic-trigger");
+  const list = topicMenuList || topicMenu?.querySelector(".yt-filter-topic-list");
+  if (!trigger || !list || list.hidden || !list.classList.contains("yt-filter-topic-list-portal")) return;
+
+  const rect = trigger.getBoundingClientRect();
+  const viewportPadding = 8;
+  const gap = 9;
+  const width = Math.min(Math.max(rect.width, 220), Math.max(160, window.innerWidth - viewportPadding * 2), 300);
+  const left = Math.min(Math.max(rect.left, viewportPadding), window.innerWidth - width - viewportPadding);
+  const spaceBelow = window.innerHeight - rect.bottom - gap - viewportPadding;
+  const spaceAbove = rect.top - gap - viewportPadding;
+  const desiredHeight = Math.min(list.scrollHeight, 380);
+  const openAbove = spaceBelow < desiredHeight && spaceAbove > spaceBelow;
+  const availableHeight = openAbove ? spaceAbove : spaceBelow;
+  const height = Math.max(80, Math.min(380, availableHeight));
+
+  list.style.setProperty("width", `${width}px`, "important");
+  list.style.setProperty("max-height", `${height}px`, "important");
+  list.style.setProperty("left", `${left}px`, "important");
+  list.style.setProperty(
+    "top",
+    openAbove
+      ? `${Math.max(viewportPadding, rect.top - Math.min(list.scrollHeight, height) - gap)}px`
+      : `${rect.bottom + gap}px`,
+    "important"
+  );
 }
 
 function clickTopicFilter(chip) {
@@ -165,21 +206,29 @@ function syncTopicMenu() {
     topicMenuObserver?.disconnect();
     topicMenuObserver = null;
     topicMenuHost?.classList.remove("yt-filter-topic-source-hidden");
+    topicMenuLayer?.classList.remove(TOPIC_MENU_LAYER_CLASS);
+    topicMenuLayer = null;
     topicMenuHost = null;
+    closeTopicMenu();
     topicMenu?.remove();
     topicMenu = null;
+    topicMenuList = null;
     return;
   }
 
   if (host !== topicMenuHost || !topicMenu?.isConnected || topicMenu.parentElement !== host.parentElement) {
     topicMenuObserver?.disconnect();
     topicMenuHost?.classList.remove("yt-filter-topic-source-hidden");
+    topicMenuLayer?.classList.remove(TOPIC_MENU_LAYER_CLASS);
+    topicMenuLayer = null;
+    closeTopicMenu();
     topicMenu?.remove();
 
     topicMenuHost = host;
     topicMenu = document.createElement("div");
     topicMenu.id = TOPIC_MENU_ID;
     topicMenu.className = "yt-filter-topic-dropdown";
+    topicMenuList = null;
 
     const trigger = document.createElement("button");
     trigger.type = "button";
@@ -201,11 +250,21 @@ function syncTopicMenu() {
     list.setAttribute("role", "listbox");
     list.setAttribute("aria-label", "YouTube topics");
     list.hidden = true;
+    topicMenuList = list;
 
     trigger.addEventListener("click", () => {
       const open = trigger.getAttribute("aria-expanded") !== "true";
       trigger.setAttribute("aria-expanded", String(open));
       list.hidden = !open;
+      if (open) {
+        document.documentElement.appendChild(list);
+        list.classList.add("yt-filter-topic-list-portal");
+        list.style.setProperty("position", "fixed", "important");
+        list.style.setProperty("z-index", "2147483647", "important");
+        positionTopicMenuList();
+      } else {
+        closeTopicMenu();
+      }
     });
     trigger.addEventListener("keydown", event => {
       if (event.key === "Escape") closeTopicMenu();
@@ -213,6 +272,8 @@ function syncTopicMenu() {
 
     topicMenu.append(trigger, list);
     host.parentElement.insertBefore(topicMenu, host);
+    topicMenuLayer = topicMenu.parentElement;
+    topicMenuLayer.classList.add(TOPIC_MENU_LAYER_CLASS);
     host.classList.add("yt-filter-topic-source-hidden");
     host.addEventListener("click", scheduleTopicMenuSync, true);
 
@@ -227,7 +288,7 @@ function syncTopicMenu() {
 
   const selected = options.find(option => isTopicSelected(option.chip)) || options[0];
   topicMenu.querySelector(".yt-filter-topic-label").textContent = selected.label;
-  const list = topicMenu.querySelector(".yt-filter-topic-list");
+  const list = topicMenuList || topicMenu.querySelector(".yt-filter-topic-list");
   const wasOpen = !list.hidden;
   list.replaceChildren();
 
@@ -246,6 +307,7 @@ function syncTopicMenu() {
     list.appendChild(item);
   });
   list.hidden = !wasOpen;
+  if (wasOpen) positionTopicMenuList();
 }
 
 function scheduleTopicMenuSync() {
@@ -257,8 +319,12 @@ function scheduleTopicMenuSync() {
 }
 
 document.addEventListener("click", event => {
-  if (topicMenu && !topicMenu.contains(event.target)) closeTopicMenu();
+  const list = topicMenuList || topicMenu?.querySelector(".yt-filter-topic-list");
+  if (topicMenu && !topicMenu.contains(event.target) && !list?.contains(event.target)) closeTopicMenu();
 });
+
+window.addEventListener("scroll", positionTopicMenuList, true);
+window.addEventListener("resize", positionTopicMenuList);
 
 const PAGE_START_TIME = Date.now();
 const WARMUP_MS = 2000;

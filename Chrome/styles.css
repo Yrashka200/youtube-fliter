@@ -444,6 +444,12 @@ html[data-yt-modern="1"] .yt-filter-topic-source-hidden {
   display: none !important;
 }
 
+html[data-yt-modern="1"] .yt-filter-topic-menu-layer {
+  position: relative !important;
+  z-index: 2147483646 !important;
+  overflow: visible !important;
+}
+
 html[data-yt-modern="1"] .yt-filter-topic-dropdown {
   position: relative;
   z-index: 100;
@@ -457,6 +463,9 @@ html[data-yt-modern="1"] .yt-filter-topic-dropdown {
 
 html[data-yt-modern="1"] .yt-filter-topic-trigger {
   display: flex;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto !important;
   min-width: 174px;
   max-width: 300px;
   min-height: 44px;
@@ -519,6 +528,12 @@ html[data-yt-modern="1"] .yt-filter-topic-list {
 
 html[data-yt-modern="1"] .yt-filter-topic-list[hidden] {
   display: none !important;
+}
+
+html[data-yt-modern="1"] .yt-filter-topic-list-portal {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  box-sizing: border-box;
 }
 
 html[data-yt-modern="1"] .yt-filter-topic-option {
